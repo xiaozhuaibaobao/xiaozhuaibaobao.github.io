@@ -4,6 +4,9 @@
 
 ![小猪爱宝宝预览](assets/img/og-cover.jpg)
 
+**线上地址**：<https://zsy9297-ui.github.io/xiaozhu-ai-baobao/>  
+**GitHub 仓库**：<https://github.com/zsy9297-ui/xiaozhu-ai-baobao>
+
 这是一个纯静态、零运行时依赖的个人主页。它把「小猪永远爱宝宝」做成了一封可以点开、可以听、可以收藏的网页情书。
 
 ## 有什么好玩的
@@ -30,42 +33,43 @@ npx serve .
 
 然后打开 <http://localhost:8000>。直接双击 `index.html` 也能看，但通过本地服务器打开时字体的加载和音频行为最接近线上效果。
 
-## 挂到 GitHub Pages
+## 已经挂到 GitHub Pages
 
-### 方式一：GitHub Actions 自动部署（推荐）
+当前线上地址是 <https://zsy9297-ui.github.io/xiaozhu-ai-baobao/>，仓库的 Pages 发布方式已经设置为 **GitHub Actions**。`.github/workflows/pages.yml` 会在每次推送到 `main` 时自动构建并发布，通常几十秒完成。
 
-1. 在 GitHub 新建一个仓库，例如 `xiaozhu-ai-baobao`（公开仓库才能免费使用 Pages）。
-2. 把本目录的代码推送到 `main` 分支：
+日常更新只需要：
+
+```bash
+git add .
+git commit -m "更新主页内容"
+git push
+```
+
+也可以到仓库的 **Actions** 页面手动运行 `Deploy to GitHub Pages`（`workflow_dispatch`）。
+
+### 迁移到别的账号或改名
+
+1. 在 GitHub 新建一个公开仓库（公开仓库才能免费使用 Pages）。
+2. 把 `index.html` 里 `canonical`、`og:url`、`og:image`、`twitter:image` 中的 `zsy9297-ui` 和仓库名换成新地址。
+3. 把代码推送到新仓库的 `main` 分支：
 
    ```bash
-   git init
-   git add .
-   git commit -m "给小猪和宝宝的小宇宙"
-   git branch -M main
-   git remote add origin https://github.com/<你的用户名>/xiaozhu-ai-baobao.git
+   git remote set-url origin https://github.com/<新的用户名>/<新的仓库名>.git
    git push -u origin main
    ```
 
-3. 打开仓库的 **Settings → Pages**，把 **Build and deployment → Source** 设为 **GitHub Actions**。
-4. 仓库已经包含 `.github/workflows/pages.yml`。每次推送到 `main`，Actions 会自动发布到：
+   如果是一个全新的本地副本，用 `git init`、`git add .`、`git commit`、`git branch -M main`，再添加新的远端。
+4. 打开仓库的 **Settings → Pages**，把 **Build and deployment → Source** 设为 **GitHub Actions**。之后的推送会由 `pages.yml` 自动发布。
 
-   `https://<你的用户名>.github.io/xiaozhu-ai-baobao/`
-
-   第一次部署需要等待 1–2 分钟；在仓库的 **Actions** 页面可以看到进度。
-
-### 方式二：直接从分支发布
-
-如果不想用 Actions，也可以：
-
-**Settings → Pages → Build and deployment → Source** 选择 **Deploy from a branch**，分支选 `main`，目录选 `/ (root)`，保存即可。仓库里的 `.nojekyll` 会避免 Jekyll 处理静态文件。
+如果不想用 Actions，也可以把 Source 改成 **Deploy from a branch**，分支选 `main`、目录选 `/ (root)`；仓库里的 `.nojekyll` 会避免 Jekyll 处理静态文件。
 
 ### 换成个人主页根地址
 
 如果仓库名是 `<你的用户名>.github.io`，Pages 会直接发布到 `https://<你的用户名>.github.io/`。本站所有资源都使用相对路径，不需要改文件名或路径。
 
-### 部署后更新分享卡片
+### 分享卡片
 
-`index.html` 里的 `og:image` 和 `twitter:image` 目前使用相对地址。部署完成后，建议把这两处改成完整的线上地址，这样微信、X（Twitter）、Discord 等平台抓取分享卡片时更稳定，例如：
+分享卡片图片是 `assets/img/og-cover.jpg`（1200×630），`index.html` 里的 `og:image` 和 `twitter:image` 已经指向线上完整地址。如果换了域名，记得把这两处和 `canonical`、`og:url` 一起更新，例如：
 
 ```html
 <meta property="og:image" content="https://<你的用户名>.github.io/xiaozhu-ai-baobao/assets/img/og-cover.jpg">
