@@ -2,6 +2,8 @@
 
 > 噜噜和噜妹的小小宇宙：一条围巾、七个「如果」，和数不清、想和你一起过的明天。
 
+[![Deploy to GitHub Pages](https://github.com/zsy9297-ui/xiaozhu-ai-baobao/actions/workflows/pages.yml/badge.svg)](https://github.com/zsy9297-ui/xiaozhu-ai-baobao/actions/workflows/pages.yml)
+
 ![小猪爱宝宝预览](assets/img/og-cover.jpg)
 
 **线上地址**：<https://zsy9297-ui.github.io/xiaozhu-ai-baobao/>  
