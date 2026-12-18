@@ -2,12 +2,12 @@
 
 > 噜噜和噜妹的小小宇宙：一条围巾、七个「如果」，和数不清、想和你一起过的明天。
 
-[![Deploy to GitHub Pages](https://github.com/zsy9297-ui/xiaozhu-ai-baobao/actions/workflows/pages.yml/badge.svg)](https://github.com/zsy9297-ui/xiaozhu-ai-baobao/actions/workflows/pages.yml)
+[![Deploy to GitHub Pages](https://github.com/xiaozhuaibaobao/xiaozhuaibaobao.github.io/actions/workflows/pages.yml/badge.svg)](https://github.com/xiaozhuaibaobao/xiaozhuaibaobao.github.io/actions/workflows/pages.yml)
 
 ![小猪爱宝宝预览](assets/img/og-cover.jpg)
 
-**线上地址**：<https://zsy9297-ui.github.io/xiaozhu-ai-baobao/>  
-**GitHub 仓库**：<https://github.com/zsy9297-ui/xiaozhu-ai-baobao>
+**线上地址**：<https://xiaozhuaibaobao.github.io/>  
+**GitHub 仓库**：<https://github.com/xiaozhuaibaobao/xiaozhuaibaobao.github.io>
 
 这是一个纯静态、零运行时依赖的个人主页。它把「小猪永远爱宝宝」做成了一封可以点开、可以听、可以收藏的网页情书。
 
@@ -37,7 +37,7 @@ npx serve .
 
 ## 已经挂到 GitHub Pages
 
-当前线上地址是 <https://zsy9297-ui.github.io/xiaozhu-ai-baobao/>，仓库的 Pages 发布方式已经设置为 **GitHub Actions**。`.github/workflows/pages.yml` 会在每次推送到 `main` 时自动构建并发布，通常几十秒完成。
+当前线上地址是 <https://xiaozhuaibaobao.github.io/>，仓库的 Pages 发布方式已经设置为 **GitHub Actions**。`.github/workflows/pages.yml` 会在每次推送到 `main` 时自动构建并发布，通常几十秒完成。
 
 日常更新只需要：
 
@@ -52,7 +52,7 @@ git push
 ### 迁移到别的账号或改名
 
 1. 在 GitHub 新建一个公开仓库（公开仓库才能免费使用 Pages）。
-2. 把 `index.html` 里 `canonical`、`og:url`、`og:image`、`twitter:image` 中的 `zsy9297-ui` 和仓库名换成新地址。
+2. 把 `index.html` 里 `canonical`、`og:url`、`og:image`、`twitter:image` 中的账号名和仓库名换成新地址。
 3. 把代码推送到新仓库的 `main` 分支：
 
    ```bash
@@ -65,16 +65,16 @@ git push
 
 如果不想用 Actions，也可以把 Source 改成 **Deploy from a branch**，分支选 `main`、目录选 `/ (root)`；仓库里的 `.nojekyll` 会避免 Jekyll 处理静态文件。
 
-### 换成个人主页根地址
+### 关于个人主页根地址
 
-如果仓库名是 `<你的用户名>.github.io`，Pages 会直接发布到 `https://<你的用户名>.github.io/`。本站所有资源都使用相对路径，不需要改文件名或路径。
+当前仓库名是 `xiaozhuaibaobao.github.io`，所以站点直接发布在根地址 <https://xiaozhuaibaobao.github.io/>。如果以后改成普通仓库名，则会发布到 `https://<用户名>.github.io/<仓库名>/`；本站所有资源都使用相对路径，不需要改文件名或路径。
 
 ### 分享卡片
 
 分享卡片图片是 `assets/img/og-cover.jpg`（1200×630），`index.html` 里的 `og:image` 和 `twitter:image` 已经指向线上完整地址。如果换了域名，记得把这两处和 `canonical`、`og:url` 一起更新，例如：
 
 ```html
-<meta property="og:image" content="https://<你的用户名>.github.io/xiaozhu-ai-baobao/assets/img/og-cover.jpg">
+<meta property="og:image" content="https://<你的用户名>.github.io/assets/img/og-cover.jpg">
 ```
 
 ## 想改成你们自己的版本
