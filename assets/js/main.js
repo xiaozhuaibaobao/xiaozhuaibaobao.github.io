@@ -494,8 +494,8 @@
     lumei: [
       '哼，今天也最喜欢你啦。',
       '不许惹我生气哦……哄一下就好。',
-      '小猪小猪，快夸你的老婆可爱！',
-      '妈妈也是要抱抱的。',
+      '小猪小猪，快夸你的主人可爱！',
+      '主人也是要抱抱的。',
       '抱抱我，就现在。'
     ]
   };
@@ -834,7 +834,10 @@
     '不用每天都很开心，不开心的时候有我就行。',
     '喜欢你不是一时兴起，是深思熟虑后的每一天。',
     '如果想念有形状，大概是一只圆滚滚的小猪。',
-    '满满，今天也比昨天更喜欢你一点。'
+    '满满，今天也比昨天更喜欢你一点。',
+    '你是小猪的月亮，也是小猪的归处。',
+    '想把所有的温柔都攒起来，只留给满满一个人。',
+    '世界偶尔很吵，可一靠到你身边，就安静了。'
   ];
   const heartMilestones = {
     521: '521 次心动，多出来的那一次，是今天的。',
@@ -1199,7 +1202,9 @@
   function updateBirthday() {
     const now = new Date();
     const today = isBirthdayToday(now);
+    const age = Math.max(1, now.getFullYear() - BIRTH.year);
     doc.body.classList.toggle('is-bday-today', today);
+    $$('[data-bday-age]').forEach((el) => { el.textContent = String(age); });
 
     const countdown = $('#birthdayCountdown');
     const todayEl = $('#birthdayToday');
@@ -1230,7 +1235,7 @@
       if (todayEl) todayEl.hidden = true;
       if (label) label.hidden = false;
       if (openBtnText) openBtnText.textContent = '偷偷拆开生日礼物';
-      if (hint) hint.textContent = '12.28 当天，这里会自动变成生日模式；等不及的话，也可以现在就拆。';
+      if (hint) hint.textContent = '每年 12.28 都会自动变成生日模式；等不及的话，也可以现在就拆。';
       setText('#cdDays', String(days));
       setText('#cdHours', pad2(hours));
       setText('#cdMinutes', pad2(minutes));
