@@ -398,7 +398,7 @@
   const timeline = $('#timeline');
   const threadFill = $('#threadFill');
   const navLinks = $$('[data-nav]');
-  const navSections = ['about', 'worlds', 'diary', 'birthday', 'letter'];
+  const navSections = ['about', 'worlds', 'diary', 'birthday', 'letter', 'moments'];
   let scrollQueued = false;
 
   function updateTimelineThread() {
@@ -932,27 +932,35 @@
     }
 
     const C = { bass: 48, notes: [60, 64, 67, 72] };
+    const G = { bass: 43, notes: [55, 59, 62, 67] };
     const G7 = { bass: 43, notes: [55, 59, 62, 65] };
+    const Am = { bass: 45, notes: [57, 60, 64, 69] };
     const F = { bass: 41, notes: [53, 57, 60, 65] };
 
     const SONGS = {
+      // 八音盒版《小情歌》（苏打绿演唱，吴青峰词曲）：这是一首简单的小情歌……
       love: {
-        bpm: 74,
+        bpm: 82,
         beatsPerBar: 4,
         arpPattern: [0, 1, 2, 3, 2, 1, 2, 3],
-        chords: [
-          { bass: 48, notes: [60, 64, 67, 71] },
-          { bass: 45, notes: [57, 60, 64, 67] },
-          { bass: 41, notes: [53, 57, 60, 64] },
-          { bass: 43, notes: [55, 59, 62, 64] }
-        ],
+        chords: [C, G, C, Am, C, G7, Am, C],
         melody: [
-          [0, 76, 1], [1, 79, 1], [2, 84, 2], [3.5, 83, 0.5],
-          [4, 81, 1], [5, 76, 1], [6, 72, 2], [7.5, 76, 0.5],
-          [8, 77, 1], [9, 81, 1], [10, 84, 2], [11.5, 81, 0.5],
-          [12, 79, 1], [13, 83, 1], [14, 86, 2], [15.5, 83, 0.5]
+          // 这是一首简单的小情歌
+          [0.5, 72, 0.25], [0.75, 71, 0.25], [1, 72, 0.5], [1.5, 71, 0.5], [2, 72, 0.5], [2.5, 71, 0.5], [3, 67, 0.5], [3.5, 64, 0.5],
+          [4, 67, 1], [5, 71, 1], [6, 69, 2],
+          // 唱着人们心肠的曲折
+          [8.5, 72, 0.25], [8.75, 71, 0.25], [9, 72, 0.5], [9.5, 71, 0.5], [10, 72, 0.5], [10.5, 71, 0.5], [11, 72, 0.5], [11.5, 76, 3.5],
+          // 我想我很快乐
+          [15.25, 69, 0.25], [15.5, 72, 0.25], [15.75, 69, 0.25],
+          [16, 72, 1.5], [17.5, 76, 0.5], [18, 74, 1],
+          // 当有你的温热
+          [19.25, 67, 0.25], [19.5, 71, 0.25], [19.75, 67, 0.25],
+          [20, 71, 1], [21, 74, 0.75], [21.75, 72, 2.25],
+          // 脚边的空气转了
+          [24, 76, 0.75], [24.75, 74, 0.25], [25, 74, 0.5], [25.5, 76, 0.5], [26, 74, 0.75], [26.75, 72, 0.25], [27, 72, 0.5], [27.5, 69, 0.5],
+          [28, 67, 1], [29, 72, 0.25], [29.25, 71, 0.25], [29.5, 69, 0.25], [29.75, 67, 0.25], [30, 67, 2]
         ],
-        melodyVel: 0.06
+        melodyVel: 0.068
       },
       birthday: {
         bpm: 92,
@@ -1140,10 +1148,10 @@
     [musicToggle, heroMusic].forEach((button) => {
       if (!button) return;
       button.setAttribute('aria-pressed', String(loveOn));
-      button.setAttribute('aria-label', loveOn ? '暂停小情歌' : '播放小情歌');
+      button.setAttribute('aria-label', loveOn ? '暂停《小情歌》' : '播放《小情歌》');
     });
     if (musicToggleText) musicToggleText.textContent = loveOn ? '暂停' : '小情歌';
-    if (heroMusicLabel) heroMusicLabel.textContent = loveOn ? '正在播放…' : '听首小情歌';
+    if (heroMusicLabel) heroMusicLabel.textContent = loveOn ? '正在播放《小情歌》…' : '听首《小情歌》';
   }
 
   async function toggleLove() {
@@ -1431,6 +1439,92 @@
     });
     secretDialog.addEventListener('close', syncBodyLock);
     secretDialog.addEventListener('cancel', () => window.setTimeout(syncBodyLock, 0));
+  }
+
+  /* ------------------------------------------------------------------------
+     Moments: kiss button
+     ------------------------------------------------------------------------ */
+  const kissBtn = $('#kissBtn');
+  const kissCountEl = $('#kissCount');
+  const kissWhisper = $('#kissWhisper');
+  const kissPhoto = $('#kissPhoto');
+  const kissLines = [
+    '啾～今天的亲亲，已经送到满满脸上啦。',
+    '啾一口不够，那就再啾一口。',
+    '满满的脸颊，比草莓还甜。',
+    '小猪的亲亲，专治各种不开心。',
+    '闭眼，再来一下。',
+    '亲亲是每天的必修课，小猪从不缺课。',
+    'Love you forever，也亲你 forever。',
+    '这一下，是替明天的我亲的。'
+  ];
+  let kissCount = 520;
+  const storedKisses = parseInt(store.get('kisses', 520), 10);
+  if (Number.isFinite(storedKisses) && storedKisses >= 520 && storedKisses < 100000000) kissCount = storedKisses;
+  let kissIndex = 0;
+
+  function playKissSound() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = playKissSound.ctx || (playKissSound.ctx = new AudioCtx());
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(760, t);
+      osc.frequency.exponentialRampToValueAtTime(1580, t + 0.07);
+      osc.frequency.exponentialRampToValueAtTime(540, t + 0.2);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.075, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.27);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.3);
+    } catch (error) {
+      /* the sound is just a little bonus */
+    }
+  }
+
+  function showKissWhisper(text) {
+    if (!kissWhisper) return;
+    if (reduceMotion.matches) {
+      kissWhisper.textContent = `“${text}”`;
+      return;
+    }
+    kissWhisper.classList.add('is-swapping');
+    window.setTimeout(() => {
+      kissWhisper.textContent = `“${text}”`;
+      kissWhisper.classList.remove('is-swapping');
+    }, 190);
+  }
+
+  if (kissBtn && kissCountEl) {
+    kissCountEl.textContent = String(kissCount);
+    kissBtn.addEventListener('click', () => {
+      kissCount += 1;
+      store.set('kisses', kissCount);
+      kissCountEl.textContent = String(kissCount);
+      kissCountEl.classList.remove('is-bump');
+      void kissCountEl.offsetWidth;
+      kissCountEl.classList.add('is-bump');
+      if (kissPhoto) {
+        kissPhoto.classList.remove('is-kissing');
+        void kissPhoto.offsetWidth;
+        kissPhoto.classList.add('is-kissing');
+      }
+      popFromElement(kissBtn, ['💋', '💗', '♥', '♡', '✦'], 12);
+      spawnConfetti({
+        count: 16,
+        glyphs: ['💋', '♥', '💗', '♡', '✦'],
+        colors: ['#ff86a2', '#ff5a7a', '#ffb3c6', '#ffd76e', '#fff3df']
+      });
+      playKissSound();
+      showKissWhisper(kissLines[kissIndex % kissLines.length]);
+      kissIndex += 1;
+    });
   }
 
   /* ------------------------------------------------------------------------

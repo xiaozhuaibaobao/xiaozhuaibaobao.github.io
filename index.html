@@ -129,6 +129,7 @@
         <a href="#diary" data-nav>红线日记</a>
         <a href="#birthday" data-nav>生日</a>
         <a href="#letter" data-nav>情书</a>
+        <a href="#moments" data-nav>瞬间</a>
       </nav>
 
       <div class="nav-actions">
@@ -137,7 +138,7 @@
           <span class="album-btn-text">收集册</span>
           <span class="album-btn-count" id="albumCount">0/12</span>
         </button>
-        <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="播放小情歌">
+        <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="播放《小情歌》">
           <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="music-toggle-text">小情歌</span>
         </button>
@@ -157,7 +158,8 @@
         <a href="#diary"><span>03</span>红线日记</a>
         <a href="#birthday"><span>04</span>满满的生日</a>
         <a href="#letter"><span>05</span>一封情书</a>
-        <a href="#pulse"><span>06</span>把喜欢存起来</a>
+        <a href="#moments"><span>06</span>心动瞬间</a>
+        <a href="#pulse"><span>07</span>把喜欢存起来</a>
       </nav>
       <div class="mobile-menu-foot">
         <p class="hand">小猪永远爱宝宝</p>
@@ -199,6 +201,7 @@
             一只戴蝴蝶结的 Kitty，<br class="only-desktop">
             把普通的日子，过成想收藏的样子。
           </p>
+          <p class="hero-love" aria-label="Love you forever">Love you forever <span aria-hidden="true">♥</span></p>
           <div class="hero-actions">
             <a class="btn btn--primary" href="#about">
               <span>翻开我们的收集册</span>
@@ -206,7 +209,7 @@
             </a>
             <button class="btn btn--ghost" id="heroMusic" type="button" aria-pressed="false">
               <span class="play-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="hero-music-label">听首小情歌</span>
+              <span class="hero-music-label">听首《小情歌》</span>
             </button>
           </div>
           <div class="hero-meta">
@@ -681,12 +684,88 @@
       </div>
     </section>
 
+    <!-- ============ MOMENTS ============ -->
+    <section class="section moments" id="moments" aria-labelledby="momentsTitle">
+      <span class="moments-heart mh--1" aria-hidden="true">♥</span>
+      <span class="moments-heart mh--2" aria-hidden="true">♥</span>
+      <span class="moments-heart mh--3" aria-hidden="true">♡</span>
+      <span class="moments-heart mh--4" aria-hidden="true">♥</span>
+      <div class="container">
+        <div class="section-head section-head--center">
+          <div class="section-head-main reveal">
+            <p class="eyebrow">06 / LOVE YOU FOREVER</p>
+            <h2 class="section-title" id="momentsTitle">想把和你的每一天，<br>都拍成<span class="brush">喜欢</span>。</h2>
+          </div>
+          <p class="section-lead reveal">小猪的相册里，藏着好多好多和满满的瞬间——每一张，都舍不得删。</p>
+        </div>
+
+        <div class="kiss-layout">
+          <div class="kiss-visual reveal">
+            <figure class="kiss-photo" id="kissPhoto">
+              <div class="kiss-photo-inner">
+                <img src="./assets/img/moments/kiss.webp" width="840" height="840" alt="小猪轻轻亲了一下 Kitty 满满的脸颊，满满害羞地闭着眼睛笑" loading="lazy" decoding="async">
+              </div>
+              <figcaption>
+                <span class="hand">每天都要亲亲</span>
+                <span class="photo-caption">NO. 002 · 啾～</span>
+              </figcaption>
+              <span class="tape tape--kiss" aria-hidden="true"></span>
+              <span class="sticker sticker--kiss" aria-hidden="true">啾一口 ♥</span>
+            </figure>
+            <span class="kiss-doodle hand" aria-hidden="true">mua ~</span>
+          </div>
+
+          <div class="kiss-copy">
+            <p class="eyebrow reveal">A LITTLE KISS FOR MANMAN</p>
+            <h3 class="kiss-title reveal">亲亲满满 <span class="brush">时间</span></h3>
+            <p class="kiss-text reveal">点一下，小猪就把今天的亲亲送到你脸上。<br>不开心的时候更要多点几下，亲亲专治各种小情绪。</p>
+            <div class="kiss-actions reveal">
+              <button class="btn btn--primary kiss-btn" id="kissBtn" type="button">
+                <span>啾一口</span>
+                <span class="kiss-btn-icon" aria-hidden="true">💋</span>
+              </button>
+              <div class="kiss-counter">
+                <span class="kiss-count-label">已经亲亲了</span>
+                <span class="kiss-count"><strong id="kissCount">520</strong> 次</span>
+              </div>
+            </div>
+            <p class="kiss-whisper hand" id="kissWhisper" aria-live="polite">“啾～今天的亲亲，已经送到满满脸上啦。”</p>
+            <p class="kiss-note reveal">每一次亲亲，都会记在这台设备的浏览器里。</p>
+          </div>
+        </div>
+
+        <div class="polaroid-marquee reveal" aria-label="小猪和满满的心动瞬间相册">
+          <div class="polaroid-track">
+            <div class="polaroid-group">
+              <figure class="polaroid"><img src="./assets/img/moments/hug.webp" width="840" height="840" alt="抱抱的时候，世界就安静了。" loading="lazy" decoding="async"><figcaption class="hand">抱抱的时候，世界就安静了。</figcaption><span class="polaroid-sticker">抱抱</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/date.webp" width="840" height="840" alt="奶茶的第一口，留给满满。" loading="lazy" decoding="async"><figcaption class="hand">奶茶的第一口，留给满满。</figcaption><span class="polaroid-sticker">约会</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/swing.webp" width="840" height="840" alt="荡高高，笑得像两个小朋友。" loading="lazy" decoding="async"><figcaption class="hand">荡高高，笑得像两个小朋友。</figcaption><span class="polaroid-sticker">荡秋千</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/moon.webp" width="840" height="840" alt="今晚的月亮，是满满的。" loading="lazy" decoding="async"><figcaption class="hand">今晚的月亮，是满满的。</figcaption><span class="polaroid-sticker">看月亮</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/nap.webp" width="840" height="840" alt="午睡也要挨着，才睡得香。" loading="lazy" decoding="async"><figcaption class="hand">午睡也要挨着，才睡得香。</figcaption><span class="polaroid-sticker">午安</span></figure>
+            </div>
+            <div class="polaroid-group" aria-hidden="true">
+              <figure class="polaroid"><img src="./assets/img/moments/hug.webp" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">抱抱的时候，世界就安静了。</figcaption><span class="polaroid-sticker">抱抱</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/date.webp" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">奶茶的第一口，留给满满。</figcaption><span class="polaroid-sticker">约会</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/swing.webp" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">荡高高，笑得像两个小朋友。</figcaption><span class="polaroid-sticker">荡秋千</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/moon.webp" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">今晚的月亮，是满满的。</figcaption><span class="polaroid-sticker">看月亮</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/nap.webp" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">午睡也要挨着，才睡得香。</figcaption><span class="polaroid-sticker">午安</span></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="love-banner reveal">
+          <p class="love-banner-text">Love you forever</p>
+          <p class="love-banner-sub hand">— 小猪 ♥ 满满，要一直一直在一起 —</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PULSE ============ -->
     <section class="pulse" id="pulse" aria-labelledby="pulseTitle">
       <div class="pulse-glow" aria-hidden="true"></div>
       <div class="pulse-stars" aria-hidden="true"></div>
       <div class="container pulse-inner">
-        <p class="eyebrow eyebrow--light reveal">06 / A LITTLE MORE LOVE</p>
+        <p class="eyebrow eyebrow--light reveal">07 / A LITTLE MORE LOVE</p>
         <h2 class="pulse-title reveal" id="pulseTitle">今天，也把喜欢<br>存进<span class="brush">明天</span>吧。</h2>
         <p class="pulse-lead reveal">按一下这颗心，让它替我说一句：<br class="only-mobile">小猪永远爱宝宝。</p>
 
@@ -745,7 +824,7 @@
           <span class="brand-sub">XIAO ZHU &amp; MAN MAN</span>
         </span>
       </a>
-      <p class="footer-note">一本写给满满的小小收集册。<br>小猪 ♥ 满满，要一直一直在一起。</p>
+      <p class="footer-note">一本写给满满的小小收集册。<br>小猪 ♥ 满满，要一直一直在一起。<br><span class="footer-love">Love you forever.</span></p>
       <a class="back-top" href="#hero" aria-label="回到页面顶部">
         <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
         <span>回到顶部</span>
@@ -779,6 +858,7 @@
         <p>以后的路还长，我不敢保证每天都很浪漫，但我保证：蛋糕的最后一块是你的，伞永远往你那边歪，吵架了我先低头，你回头的时候，我一定在。你想去的地方，我都陪你；你不想走的时候，我就原地抱抱你。</p>
         <p>新的一岁，愿你眼里有光，心里有糖，身边一直有我。<span data-bday-age>25</span> 岁生日快乐，我的满满。继续被偏爱，继续做你自己。</p>
         <p class="letter-sign">小猪永远爱宝宝<span class="hand">永远，永远。</span></p>
+        <p class="letter-love">Love you forever <span aria-hidden="true">♥</span></p>
       </div>
       <div class="letter-sheet-foot">
         <span>写于每一个想你的夜晚</span>
