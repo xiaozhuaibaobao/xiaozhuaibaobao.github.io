@@ -24,11 +24,11 @@
   <meta name="twitter:description" content="七个如果、一封情书、一本收集册，和给满满的生日惊喜。">
   <meta name="twitter:image" content="https://xiaozhuaibaobao.github.io/assets/img/og-cover.jpg">
   <meta name="twitter:image:alt" content="小猪和 Kitty 满满围着红围巾，坐在夕阳里">
-  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/img/favicon.svg?v=7" type="image/svg+xml">
   <link rel="manifest" href="./site.webmanifest">
   <link rel="canonical" href="https://xiaozhuaibaobao.github.io/">
-  <link rel="preload" href="./assets/img/hero.webp" as="image" type="image/webp">
-  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="preload" href="./assets/img/hero.webp?v=7" as="image" type="image/webp">
+  <link rel="stylesheet" href="./assets/css/style.css?v=7">
   <script>
     document.documentElement.classList.add('js');
     try {
@@ -130,6 +130,7 @@
         <a href="#birthday" data-nav>生日</a>
         <a href="#letter" data-nav>情书</a>
         <a href="#moments" data-nav>瞬间</a>
+        <a href="#bond" data-nav>羁绊</a>
       </nav>
 
       <div class="nav-actions">
@@ -159,7 +160,8 @@
         <a href="#birthday"><span>04</span>满满的生日</a>
         <a href="#letter"><span>05</span>一封情书</a>
         <a href="#moments"><span>06</span>心动瞬间</a>
-        <a href="#pulse"><span>07</span>把喜欢存起来</a>
+        <a href="#bond"><span>07</span>羁绊 · 永远在一起</a>
+        <a href="#pulse"><span>08</span>把喜欢存起来</a>
       </nav>
       <div class="mobile-menu-foot">
         <p class="hand">小猪永远爱宝宝</p>
@@ -173,7 +175,7 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero" aria-labelledby="heroTitle">
       <div class="hero-bg" aria-hidden="true">
-        <img class="hero-bg-img" src="./assets/img/hero.webp" width="1792" height="1024" alt="" fetchpriority="high" decoding="async">
+        <img class="hero-bg-img" src="./assets/img/hero.webp?v=7" width="1792" height="1024" alt="" fetchpriority="high" decoding="async">
         <div class="hero-wash"></div>
       </div>
 
@@ -215,6 +217,9 @@
           <div class="hero-meta">
             <span class="meta-chip"><span class="meta-dot"></span>今天的喜欢：已满格</span>
             <span class="meta-people">小猪 <span class="hand">♥</span> 满满</span>
+            <button class="meta-chip meta-chip--btn" id="originalSongBtn" type="button">
+              <span aria-hidden="true">🎧</span> 听原唱 · 苏打绿《小情歌》
+            </button>
           </div>
           <a class="hero-bday" id="heroBirthdayLink" href="#birthday">
             <span class="hero-bday-icon" aria-hidden="true">🎂</span>
@@ -224,7 +229,7 @@
         </div>
 
         <div class="hero-mobile-art" aria-hidden="true">
-          <img src="./assets/img/hero-mobile.webp" width="1032" height="1024" alt="" loading="lazy" decoding="async">
+          <img src="./assets/img/hero-mobile.webp?v=7" width="1032" height="1024" alt="" loading="lazy" decoding="async">
           <span class="art-caption hand">有你在的每一天，都是好天气。</span>
         </div>
 
@@ -283,7 +288,7 @@
             <div class="about-backdrop" aria-hidden="true"></div>
             <figure class="about-photo">
               <div class="about-photo-inner">
-                <img src="./assets/img/about-pair.webp" width="1024" height="1280" alt="小猪和 Kitty 满满脸贴着脸抱在一起" loading="lazy" decoding="async">
+                <img src="./assets/img/about-pair.webp?v=7" width="1024" height="1280" alt="小猪和 Kitty 满满脸贴着脸抱在一起" loading="lazy" decoding="async">
               </div>
               <figcaption>
                 <span class="hand">小猪 × 满满</span>
@@ -308,7 +313,7 @@
                 <div class="person-inner">
                   <div class="person-face person-face--front">
                     <div class="person-media">
-                      <img src="./assets/img/piggy-portrait.webp" width="1024" height="1024" alt="小猪：粉扑扑圆滚滚的小猪，大猪鼻子、招风猪耳朵，头顶一颗橘子，穿着橘白条纹衫和蓝色短裤" loading="lazy" decoding="async">
+                      <img src="./assets/img/piggy-portrait.webp?v=7" width="1024" height="1024" alt="小猪：粉扑扑圆滚滚的小猪，大猪鼻子、招风猪耳朵，头顶一颗橘子，穿着橘白条纹衫和蓝色短裤" loading="lazy" decoding="async">
                       <button class="char-tap" type="button" aria-label="戳一戳小猪，听他说句话"></button>
                       <button class="orange-hit" id="orangeHit" type="button" aria-label="点一点小猪头顶的橘子"></button>
                       <span class="char-bubble" aria-live="polite"></span>
@@ -341,7 +346,7 @@
                 <div class="person-inner">
                   <div class="person-face person-face--front">
                     <div class="person-media">
-                      <img src="./assets/img/lumei-portrait.webp" width="1024" height="1024" alt="Hello Kitty 版满满：白色小猫，粉色蝴蝶结，粉色蕾丝连衣裙，脸颊粉粉的" loading="lazy" decoding="async">
+                      <img src="./assets/img/lumei-portrait.webp?v=7" width="1024" height="1024" alt="Hello Kitty 版满满：白色小猫，粉色蝴蝶结，粉色蕾丝连衣裙，脸颊粉粉的" loading="lazy" decoding="async">
                       <button class="char-tap" type="button" aria-label="戳一戳 Kitty 满满，听她说句话"></button>
                       <span class="char-bubble" aria-live="polite"></span>
                     </div>
@@ -426,25 +431,25 @@
           <div class="world-visual">
             <div class="world-slides" id="worldSlides">
               <figure class="world-slide is-active" data-world="0">
-                <img src="./assets/img/world-01.webp" width="1024" height="1024" alt="夕阳的山坡上，小猪和 Kitty 满满一起吃最后一块草莓蛋糕" decoding="async">
+                <img src="./assets/img/world-01.webp?v=7" width="1024" height="1024" alt="夕阳的山坡上，小猪和 Kitty 满满一起吃最后一块草莓蛋糕" decoding="async">
               </figure>
               <figure class="world-slide" data-world="1">
-                <img src="./assets/img/world-02.webp" width="1024" height="1024" alt="雨夜的街道上，小猪举着透明雨伞，伞整个歪向 Kitty 满满" loading="lazy" decoding="async">
+                <img src="./assets/img/world-02.webp?v=7" width="1024" height="1024" alt="雨夜的街道上，小猪举着透明雨伞，伞整个歪向 Kitty 满满" loading="lazy" decoding="async">
               </figure>
               <figure class="world-slide" data-world="2">
-                <img src="./assets/img/world-03.webp" width="1024" height="1024" alt="飘雪的夜晚，小猪和 Kitty 满满共用一条珊瑚红围巾" loading="lazy" decoding="async">
+                <img src="./assets/img/world-03.webp?v=7" width="1024" height="1024" alt="飘雪的夜晚，小猪和 Kitty 满满共用一条珊瑚红围巾" loading="lazy" decoding="async">
               </figure>
               <figure class="world-slide" data-world="3">
-                <img src="./assets/img/world-04.webp" width="1024" height="1024" alt="星空下的两扇窗，一根发光的红线从小猪的心牵到满满的心" loading="lazy" decoding="async">
+                <img src="./assets/img/world-04.webp?v=7" width="1024" height="1024" alt="星空下的两扇窗，一根发光的红线从小猪的心牵到满满的心" loading="lazy" decoding="async">
               </figure>
               <figure class="world-slide" data-world="4">
-                <img src="./assets/img/world-05.webp" width="1024" height="1024" alt="小猪和 Kitty 满满戴着透明头盔，挤在月亮上" loading="lazy" decoding="async">
+                <img src="./assets/img/world-05.webp?v=7" width="1024" height="1024" alt="小猪和 Kitty 满满戴着透明头盔，挤在月亮上" loading="lazy" decoding="async">
               </figure>
               <figure class="world-slide" data-world="5">
-                <img src="./assets/img/world-06.webp" width="1024" height="1024" alt="变成老爷爷老奶奶的小猪和满满，依然围着那条打了补丁的红围巾" loading="lazy" decoding="async">
+                <img src="./assets/img/world-06.webp?v=7" width="1024" height="1024" alt="变成老爷爷老奶奶的小猪和满满，依然围着那条打了补丁的红围巾" loading="lazy" decoding="async">
               </figure>
               <figure class="world-slide" data-world="6">
-                <img src="./assets/img/world-07.webp" width="1024" height="1024" alt="春天开满花的橘子园里，小猪捧着花等 Kitty 满满" loading="lazy" decoding="async">
+                <img src="./assets/img/world-07.webp?v=7" width="1024" height="1024" alt="春天开满花的橘子园里，小猪捧着花等 Kitty 满满" loading="lazy" decoding="async">
               </figure>
             </div>
             <div class="world-visual-top">
@@ -623,7 +628,7 @@
 
           <div class="birthday-visual reveal">
             <figure class="birthday-photo">
-              <img src="./assets/img/birthday.webp" width="1536" height="1024" alt="小猪和 Kitty 满满守在插满蜡烛的草莓蛋糕后面，一起过生日" loading="lazy" decoding="async">
+              <img src="./assets/img/birthday.webp?v=7" width="1536" height="1024" alt="小猪和 Kitty 满满守在插满蜡烛的草莓蛋糕后面，一起过生日" loading="lazy" decoding="async">
               <span class="tape tape--bday" aria-hidden="true"></span>
               <figcaption>
                 <span class="hand">生日快乐，我的月亮姐姐。</span>
@@ -703,7 +708,7 @@
           <div class="kiss-visual reveal">
             <figure class="kiss-photo" id="kissPhoto">
               <div class="kiss-photo-inner">
-                <img src="./assets/img/moments/kiss.webp" width="840" height="840" alt="小猪轻轻亲了一下 Kitty 满满的脸颊，满满害羞地闭着眼睛笑" loading="lazy" decoding="async">
+                <img src="./assets/img/moments/kiss.webp?v=7" width="840" height="840" alt="小猪轻轻亲了一下 Kitty 满满的脸颊，满满害羞地闭着眼睛笑" loading="lazy" decoding="async">
               </div>
               <figcaption>
                 <span class="hand">每天都要亲亲</span>
@@ -737,25 +742,93 @@
         <div class="polaroid-marquee reveal" aria-label="小猪和满满的心动瞬间相册">
           <div class="polaroid-track">
             <div class="polaroid-group">
-              <figure class="polaroid"><img src="./assets/img/moments/hug.webp" width="840" height="840" alt="抱抱的时候，世界就安静了。" loading="lazy" decoding="async"><figcaption class="hand">抱抱的时候，世界就安静了。</figcaption><span class="polaroid-sticker">抱抱</span></figure>
-              <figure class="polaroid"><img src="./assets/img/moments/date.webp" width="840" height="840" alt="奶茶的第一口，留给满满。" loading="lazy" decoding="async"><figcaption class="hand">奶茶的第一口，留给满满。</figcaption><span class="polaroid-sticker">约会</span></figure>
-              <figure class="polaroid"><img src="./assets/img/moments/swing.webp" width="840" height="840" alt="荡高高，笑得像两个小朋友。" loading="lazy" decoding="async"><figcaption class="hand">荡高高，笑得像两个小朋友。</figcaption><span class="polaroid-sticker">荡秋千</span></figure>
-              <figure class="polaroid"><img src="./assets/img/moments/moon.webp" width="840" height="840" alt="今晚的月亮，是满满的。" loading="lazy" decoding="async"><figcaption class="hand">今晚的月亮，是满满的。</figcaption><span class="polaroid-sticker">看月亮</span></figure>
-              <figure class="polaroid"><img src="./assets/img/moments/nap.webp" width="840" height="840" alt="午睡也要挨着，才睡得香。" loading="lazy" decoding="async"><figcaption class="hand">午睡也要挨着，才睡得香。</figcaption><span class="polaroid-sticker">午安</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/hug.webp?v=7" width="840" height="840" alt="抱抱的时候，世界就安静了。" loading="lazy" decoding="async"><figcaption class="hand">抱抱的时候，世界就安静了。</figcaption><span class="polaroid-sticker">抱抱</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/date.webp?v=7" width="840" height="840" alt="奶茶的第一口，留给满满。" loading="lazy" decoding="async"><figcaption class="hand">奶茶的第一口，留给满满。</figcaption><span class="polaroid-sticker">约会</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/swing.webp?v=7" width="840" height="840" alt="荡高高，笑得像两个小朋友。" loading="lazy" decoding="async"><figcaption class="hand">荡高高，笑得像两个小朋友。</figcaption><span class="polaroid-sticker">荡秋千</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/moon.webp?v=7" width="840" height="840" alt="今晚的月亮，是满满的。" loading="lazy" decoding="async"><figcaption class="hand">今晚的月亮，是满满的。</figcaption><span class="polaroid-sticker">看月亮</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/nap.webp?v=7" width="840" height="840" alt="午睡也要挨着，才睡得香。" loading="lazy" decoding="async"><figcaption class="hand">午睡也要挨着，才睡得香。</figcaption><span class="polaroid-sticker">午安</span></figure>
             </div>
             <div class="polaroid-group" aria-hidden="true">
-              <figure class="polaroid"><img src="./assets/img/moments/hug.webp" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">抱抱的时候，世界就安静了。</figcaption><span class="polaroid-sticker">抱抱</span></figure>
-              <figure class="polaroid"><img src="./assets/img/moments/date.webp" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">奶茶的第一口，留给满满。</figcaption><span class="polaroid-sticker">约会</span></figure>
-              <figure class="polaroid"><img src="./assets/img/moments/swing.webp" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">荡高高，笑得像两个小朋友。</figcaption><span class="polaroid-sticker">荡秋千</span></figure>
-              <figure class="polaroid"><img src="./assets/img/moments/moon.webp" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">今晚的月亮，是满满的。</figcaption><span class="polaroid-sticker">看月亮</span></figure>
-              <figure class="polaroid"><img src="./assets/img/moments/nap.webp" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">午睡也要挨着，才睡得香。</figcaption><span class="polaroid-sticker">午安</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/hug.webp?v=7" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">抱抱的时候，世界就安静了。</figcaption><span class="polaroid-sticker">抱抱</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/date.webp?v=7" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">奶茶的第一口，留给满满。</figcaption><span class="polaroid-sticker">约会</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/swing.webp?v=7" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">荡高高，笑得像两个小朋友。</figcaption><span class="polaroid-sticker">荡秋千</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/moon.webp?v=7" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">今晚的月亮，是满满的。</figcaption><span class="polaroid-sticker">看月亮</span></figure>
+              <figure class="polaroid"><img src="./assets/img/moments/nap.webp?v=7" width="840" height="840" alt="" loading="lazy" decoding="async"><figcaption class="hand">午睡也要挨着，才睡得香。</figcaption><span class="polaroid-sticker">午安</span></figure>
             </div>
           </div>
         </div>
 
         <div class="love-banner reveal">
           <p class="love-banner-text">Love you forever</p>
-          <p class="love-banner-sub hand">— 小猪 ♥ 满满，要一直一直在一起 —</p>
+          <p class="love-banner-sub hand">— 小猪 ♥ 满满 · 我们永远在一起 —</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOND ============ -->
+    <section class="section bond" id="bond" aria-labelledby="bondTitle">
+      <div class="bond-stars" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head section-head--center">
+          <div class="section-head-main reveal">
+            <p class="eyebrow">07 / OUR BOND</p>
+            <h2 class="section-title" id="bondTitle">一根红线，系住<br><span class="brush">小猪和满满</span>。</h2>
+          </div>
+          <p class="section-lead reveal">从认识的那天起，就有一根看不见的红线，把我们的名字轻轻系在了一起；后来它越系越紧，系成了「我们」。</p>
+        </div>
+
+        <div class="bond-grid">
+          <div class="bond-visual reveal">
+            <figure class="bond-photo">
+              <img src="./assets/img/bond/forever.webp?v=7" width="1536" height="1024" alt="晚霞与星空下，小猪和满满坐在山坡上，指尖的红线升上天空，化作星星组成的心，心里挂着一轮月亮" loading="lazy" decoding="async">
+              <figcaption>
+                <span class="hand">我们永远在一起</span>
+                <span class="photo-caption">FOREVER · NO. 003</span>
+              </figcaption>
+              <span class="tape tape--bond" aria-hidden="true"></span>
+              <span class="sticker sticker--bond" aria-hidden="true">羁绊 · ∞</span>
+            </figure>
+          </div>
+
+          <div class="bond-copy">
+            <div class="bond-cert reveal" id="bondCert">
+              <div class="bond-cert-head">
+                <span class="bond-cert-kicker">CERTIFICATE OF BOND</span>
+                <span class="bond-seal hand" aria-hidden="true">羁绊</span>
+              </div>
+              <h3 class="bond-cert-title">羁绊证明</h3>
+              <p class="bond-cert-line">兹证明 <b>小猪</b> 与 <b>满满</b> 之间，有一根谁也剪不断的红线。</p>
+              <p class="bond-cert-line">岁岁年年，朝朝暮暮；不管走多远，一回头，你都在。</p>
+              <div class="bond-cert-foot">
+                <span>签发人：小猪</span>
+                <span class="bond-cert-term">有效期：<b>永远</b></span>
+              </div>
+            </div>
+
+            <div class="bond-actions reveal">
+              <button class="btn btn--primary bond-btn" id="bondBtn" type="button">
+                <span id="bondBtnText">把我们的红线系紧</span>
+                <span aria-hidden="true">∞</span>
+              </button>
+              <div class="bond-status" id="bondStatus" aria-live="polite">
+                <span class="bond-status-dot" aria-hidden="true"></span>
+                <span id="bondStatusText">羁绊值：∞ · 我们永远在一起</span>
+              </div>
+            </div>
+            <p class="bond-whisper hand reveal" id="bondWhisper">“羁绊就是——哪怕世界再大，我的线头永远在你手里。”</p>
+          </div>
+        </div>
+
+        <div class="bond-thread-wrap reveal" aria-hidden="true">
+          <svg class="bond-thread" viewBox="0 0 1000 120" preserveAspectRatio="none">
+            <path class="bond-thread-base" d="M20 60 C 200 10, 380 110, 500 60 S 800 10, 980 60"/>
+            <path class="bond-thread-glow" id="bondThreadGlow" d="M20 60 C 200 10, 380 110, 500 60 S 800 10, 980 60"/>
+          </svg>
+          <div class="bond-knots">
+            <span class="bond-avatar"><img src="./assets/img/thumbs/piggy.webp?v=7" width="240" height="240" alt="" loading="lazy" decoding="async"></span>
+            <span class="bond-heart" aria-hidden="true">♥</span>
+            <span class="bond-avatar"><img src="./assets/img/thumbs/lumei.webp?v=7" width="240" height="240" alt="" loading="lazy" decoding="async"></span>
+          </div>
         </div>
       </div>
     </section>
@@ -765,7 +838,7 @@
       <div class="pulse-glow" aria-hidden="true"></div>
       <div class="pulse-stars" aria-hidden="true"></div>
       <div class="container pulse-inner">
-        <p class="eyebrow eyebrow--light reveal">07 / A LITTLE MORE LOVE</p>
+        <p class="eyebrow eyebrow--light reveal">08 / A LITTLE MORE LOVE</p>
         <h2 class="pulse-title reveal" id="pulseTitle">今天，也把喜欢<br>存进<span class="brush">明天</span>吧。</h2>
         <p class="pulse-lead reveal">按一下这颗心，让它替我说一句：<br class="only-mobile">小猪永远爱宝宝。</p>
 
@@ -824,7 +897,7 @@
           <span class="brand-sub">XIAO ZHU &amp; MAN MAN</span>
         </span>
       </a>
-      <p class="footer-note">一本写给满满的小小收集册。<br>小猪 ♥ 满满，要一直一直在一起。<br><span class="footer-love">Love you forever.</span></p>
+      <p class="footer-note">一本写给满满的小小收集册。<br>小猪 ♥ 满满 · 我们永远在一起。<br><span class="footer-love">Love you forever.</span></p>
       <a class="back-top" href="#hero" aria-label="回到页面顶部">
         <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
         <span>回到顶部</span>
@@ -834,7 +907,7 @@
     <div class="container footer-bottom">
       <span>© 2026 小猪爱宝宝 · 为满满亲手制作</span>
       <span class="footer-heart">小猪 <i>♥</i> 满满</span>
-      <span>要一直一直在一起</span>
+      <span>我们永远在一起</span>
     </div>
   </footer>
 
@@ -965,8 +1038,29 @@
     </div>
   </dialog>
 
+  <!-- ============ ORIGINAL SONG DIALOG ============ -->
+  <dialog class="orig-dialog modal" id="originalSongDialog" aria-labelledby="origTitle">
+    <div class="orig-sheet">
+      <button class="modal-close" id="origClose" type="button" aria-label="合上原唱播放器">
+        <span></span><span></span>
+      </button>
+      <p class="eyebrow">THE ORIGINAL SONG</p>
+      <h2 id="origTitle">小情歌 <span class="hand">原唱</span></h2>
+      <p class="orig-sub">苏打绿 · 2006 年《小宇宙》专辑 · 词曲：吴青峰</p>
+      <div class="orig-player" id="origPlayerWrap">
+        <iframe id="origPlayer" title="网易云音乐：小情歌 - 苏打绿" data-src="https://music.163.com/outchain/player?type=2&amp;id=375328&amp;auto=0&amp;height=66" loading="lazy" allow="autoplay; encrypted-media"></iframe>
+      </div>
+      <a class="btn btn--primary orig-mobile-link" href="https://music.163.com/song?id=375328" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎧</span> 去网易云音乐听原唱 <span aria-hidden="true">↗</span></a>
+      <p class="orig-note">想听 2006 年原版《小情歌》？电脑上直接点上面的播放器，手机上点按钮去网易云音乐听。<br>播放器由网易云音乐官方提供，版权归原作者所有；如果加载不出来，可以 <a href="https://music.163.com/song?id=375328" target="_blank" rel="noopener noreferrer">去网易云音乐听原唱 ↗</a></p>
+      <div class="orig-actions">
+        <a class="btn btn--soft" href="https://music.163.com/song?id=375328" target="_blank" rel="noopener noreferrer">在网易云音乐打开 <span aria-hidden="true">↗</span></a>
+        <button class="btn btn--primary" id="origCloseBtn" type="button">把原唱收好</button>
+      </div>
+    </div>
+  </dialog>
+
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
-  <script src="./assets/js/main.js" defer></script>
+  <script src="./assets/js/main.js?v=7" defer></script>
 </body>
 </html>

@@ -203,13 +203,13 @@
   ];
 
   const BADGES = [
-    { id: 'piggy', name: '小猪', tag: '角色卡', thumb: './assets/img/thumbs/piggy.webp', hint: '把「小猪」的卡片翻个面', toast: '小猪 · 角色卡' },
-    { id: 'lumei', name: 'Kitty 满满', tag: '角色卡', thumb: './assets/img/thumbs/lumei.webp', hint: '把「Kitty 宝宝」的卡片翻个面', toast: 'Kitty 满满 · 角色卡' },
+    { id: 'piggy', name: '小猪', tag: '角色卡', thumb: './assets/img/thumbs/piggy.webp?v=7', hint: '把「小猪」的卡片翻个面', toast: '小猪 · 角色卡' },
+    { id: 'lumei', name: 'Kitty 满满', tag: '角色卡', thumb: './assets/img/thumbs/lumei.webp?v=7', hint: '把「Kitty 宝宝」的卡片翻个面', toast: 'Kitty 满满 · 角色卡' },
     ...WORLDS.map((world, index) => ({
       id: `world-${index}`,
       name: `如果卡 · ${world.card}`,
       tag: '如果卡',
-      thumb: `./assets/img/thumbs/world-0${index + 1}.webp`,
+      thumb: `./assets/img/thumbs/world-0${index + 1}.webp?v=7`,
       hint: `去第 ${index + 1} 个「如果」看看`,
       toast: `如果卡 · ${world.card}`
     })),
@@ -398,7 +398,7 @@
   const timeline = $('#timeline');
   const threadFill = $('#threadFill');
   const navLinks = $$('[data-nav]');
-  const navSections = ['about', 'worlds', 'diary', 'birthday', 'letter', 'moments'];
+  const navSections = ['about', 'worlds', 'diary', 'birthday', 'letter', 'moments', 'bond'];
   let scrollQueued = false;
 
   function updateTimelineThread() {
@@ -1526,6 +1526,124 @@
       kissIndex += 1;
     });
   }
+
+  /* ------------------------------------------------------------------------
+     Bond: tie the red thread tighter
+     ------------------------------------------------------------------------ */
+  const bondSection = $('#bond');
+  const bondBtn = $('#bondBtn');
+  const bondBtnText = $('#bondBtnText');
+  const bondStatusText = $('#bondStatusText');
+  const bondWhisper = $('#bondWhisper');
+  const bondCert = $('#bondCert');
+  const bondLines = [
+    '羁绊就是——哪怕世界再大，我的线头永远在你手里。',
+    '红线已经系紧啦：这一头是小猪，那一头永远是满满。',
+    '不管隔多远、过多久，小猪都会顺着红线找到你。',
+    '我们的羁绊，没有期限，也没有终点。',
+    '牵着的手不松开，系紧的线不解开——我们永远在一起。'
+  ];
+  let bondBound = store.get('bond', 0) === 1;
+  let bondIndex = 0;
+
+  function renderBond() {
+    if (!bondSection) return;
+    bondSection.classList.toggle('is-bound', bondBound);
+    if (bondBtnText) bondBtnText.textContent = bondBound ? '再系紧一次' : '把我们的红线系紧';
+    if (bondStatusText) bondStatusText.textContent = bondBound ? '羁绊值：∞ · 已系紧 · 期限：永远' : '羁绊值：∞ · 我们永远在一起';
+  }
+
+  if (bondSection) {
+    renderBond();
+    if (bondBtn) {
+      bondBtn.addEventListener('click', () => {
+        const first = !bondBound;
+        bondBound = true;
+        store.set('bond', 1);
+        renderBond();
+        bondBtn.classList.remove('is-beat');
+        void bondBtn.offsetWidth;
+        bondBtn.classList.add('is-beat');
+        popFromElement(bondBtn, ['♥', '♡', '∞', '✦'], 10);
+        if (bondCert) popFromElement(bondCert, ['♥', '✦', '♡'], 6);
+        spawnConfetti({
+          count: 28,
+          glyphs: ['♥', '✦', '∞', '♡', '💗'],
+          colors: ['#ff7a8e', '#ffd76e', '#ffb3c6', '#fff3df', '#ff9a6b']
+        });
+        let text;
+        if (first) {
+          text = bondLines[0];
+          bondIndex = 1;
+        } else {
+          text = bondLines[bondIndex % bondLines.length];
+          bondIndex += 1;
+        }
+        if (bondWhisper) bondWhisper.textContent = `“${text}”`;
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Original song: 网易云音乐 official outchain player (2006 original)
+     ------------------------------------------------------------------------ */
+  const originalSongDialog = $('#originalSongDialog');
+  const originalSongBtn = $('#originalSongBtn');
+  const origClose = $('#origClose');
+  const origCloseBtn = $('#origCloseBtn');
+  const origPlayer = $('#origPlayer');
+
+  const origPlayerWrap = $('#origPlayerWrap');
+
+  function fitOrigPlayer() {
+    if (!origPlayer || !origPlayerWrap) return;
+    const avail = origPlayerWrap.clientWidth - 20;
+    if (avail <= 0) return;
+    const base = 420;
+    const scale = Math.min(1, avail / base);
+    if (scale < 1) {
+      origPlayer.style.transformOrigin = 'top left';
+      origPlayer.style.transform = `scale(${scale})`;
+      origPlayerWrap.style.height = `${Math.ceil(92 * scale) + 20}px`;
+    } else {
+      origPlayer.style.transform = '';
+      origPlayerWrap.style.height = '';
+    }
+  }
+
+  function openOriginalSong() {
+    if (!originalSongDialog) return;
+    if (origPlayer) {
+      const src = origPlayer.getAttribute('data-src');
+      if (src) origPlayer.setAttribute('src', src);
+    }
+    openDialog(originalSongDialog);
+    window.requestAnimationFrame(fitOrigPlayer);
+    window.setTimeout(fitOrigPlayer, 120);
+  }
+
+  function closeOriginalSong() {
+    if (originalSongDialog) closeDialog(originalSongDialog);
+  }
+
+  if (originalSongBtn) originalSongBtn.addEventListener('click', openOriginalSong);
+  if (originalSongDialog) {
+    [origClose, origCloseBtn].forEach((button) => {
+      if (button) button.addEventListener('click', closeOriginalSong);
+    });
+    originalSongDialog.addEventListener('click', (event) => {
+      if (event.target === originalSongDialog) closeOriginalSong();
+    });
+    originalSongDialog.addEventListener('close', () => {
+      if (origPlayer) origPlayer.setAttribute('src', 'about:blank');
+      if (origPlayerWrap) origPlayerWrap.style.height = '';
+      syncBodyLock();
+    });
+    originalSongDialog.addEventListener('cancel', () => window.setTimeout(syncBodyLock, 0));
+  }
+  window.addEventListener('resize', () => {
+    if (originalSongDialog && originalSongDialog.open) fitOrigPlayer();
+  });
 
   /* ------------------------------------------------------------------------
      Tiny heart trail for mouse users
