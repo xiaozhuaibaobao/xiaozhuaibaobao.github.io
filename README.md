@@ -1,27 +1,43 @@
-# 小猪爱宝宝
+# 小猪爱宝宝 · 噜噜和满满的收集册
 
-> 噜噜和噜妹的小小宇宙：一条围巾、七个「如果」，和数不清、想和你一起过的明天。
+> 噜噜和满满的小小宇宙：一只头顶橘子的小猪，一只戴蝴蝶结的 Kitty，把普通的日子，过成想收藏的样子。
 
 [![Deploy to GitHub Pages](https://github.com/xiaozhuaibaobao/xiaozhuaibaobao.github.io/actions/workflows/pages.yml/badge.svg)](https://github.com/xiaozhuaibaobao/xiaozhuaibaobao.github.io/actions/workflows/pages.yml)
 
 ![小猪爱宝宝预览](assets/img/og-cover.jpg)
 
-**线上地址**：<https://xiaozhuaibaobao.github.io/>  
+**线上地址**：<https://xiaozhuaibaobao.github.io/>
 **GitHub 仓库**：<https://github.com/xiaozhuaibaobao/xiaozhuaibaobao.github.io>
 
-这是一个纯静态、零运行时依赖的个人主页。它把「小猪永远爱宝宝」做成了一封可以点开、可以听、可以收藏的网页情书。
+这是一个纯静态、零运行时依赖的个人主页，也是一本会发光的「恋爱收集册」。它把「小猪永远爱宝宝」做成了一封可以点开、可以听、可以收集、可以慢慢逛的网页情书。
+
+## 角色设定
+
+| 角色 | 身份 | 模样 |
+| --- | --- | --- |
+| **小猪噜噜** | 小猪 × 水豚噜噜 | 金黄色圆滚滚的小猪，大橙色嘴筒 + 小猪鼻，头顶一颗带叶子的小橘子，橘白条纹衫、浅蓝短裤、小卷尾巴；慢吞吞、情绪稳定，只对满满的事着急 |
+| **Kitty 满满** | Hello Kitty × 宝宝 × 噜妹 | 雪白 Kitty，粉色大蝴蝶结、粉色蕾丝领连衣裙、粉腮红、小胡须，衣服上挂着一颗小橘子；奶凶奶凶的小傲娇，其实最好哄 |
+
+> 小猪 = 噜噜　·　Hello Kitty = 宝宝 = 噜妹 = 满满。为什么叫满满？因为小猪的心里，自从有了她，就再也没空过。
 
 ## 有什么好玩的
 
-- **电影感开屏**：手写「小猪爱宝宝」、漂浮的小卡片和会呼吸的插画。
-- **七个「如果」**：七幅专属插画 + 七种回答，可以自动轮播，也可以点选、用 `↑ ↓ ← →` 切换。
-- **红线日记**：一条随滚动生长的红线，把「初见、习惯、并肩、以后」串起来。
-- **一封真的能拆开的信**：信封上的火漆章、信纸弹窗和飘落的爱心。
-- **把喜欢存进明天**：按一下大红心，收集一次心动；数字会保存在浏览器里，下次回来还在。
-- **会自己响的小情歌**：用 Web Audio 现场合成的 4 小节音乐盒，没有外部音频文件，点右上角「小情歌」即可播放。
-- **鼠标爱心拖尾**：桌面端移动鼠标时会掉下小爱心。
-- **细节控**：响应式布局、键盘可达、`prefers-reduced-motion`、无外部 CDN、自托管字体子集。
-- **彩蛋**：信纸打开时会有爱心彩纸；信里藏着一句最重要的话。
+- **开屏礼物**：第一次打开会收到一份系着蝴蝶结的礼物，拆开后进入小宇宙。
+- **双重身份角色卡**：两张可以翻面的身份卡——正面是小猪 / Kitty，背面是水豚噜噜 / 噜妹满满；翻面会解锁收集册里的身份卡徽章。
+- **戳一戳与橘子彩蛋**：戳戳角色会说话；噜噜头顶的橘子连续点 5 次，会解锁「隐藏款 · 橘子熟啦」。
+- **七个「如果」**：七幅全新 3D 场景插画 + 七种回答，可以自动轮播、点选、左右滑动、`← →` 切换；每看一个如果就点亮一张「如果卡」。
+- **红线日记**：一条随滚动生长的红线，串起初见、习惯、并肩、小别扭、以后五页。
+- **满满 25 岁生日惊喜（12.28）**：
+  - 实时倒计时 + 「满满来到世界的第 N 天」；
+  - 12.28 当天自动切换生日模式（也可点「偷偷拆开生日礼物」提前拆，或用 `?birthday=1` 预览）；
+  - 生日弹窗：许愿蛋糕 → 吹蜡烛（可以一根一根吹，也可以一口气全吹）→ 自动播放 Web Audio 合成的《生日快乐》→ 生日信 → 点亮「12.28 生日限定章」；
+  - **生日特权扭蛋**：8 张只对满满有效的特权卡（抱抱兑换券、最后一块券、先低头券…），不会抽到重复的，直到八张全部到手。
+- **一封情书**：拆开带火漆章的信封，读一封写给满满的信，收获「情书火漆印」。
+- **把喜欢存进明天**：按一下大红心，心动值 +1、飘出小心心、换一句悄悄话；521 / 1314 / 5200 有特别彩蛋。
+- **我们的收集册**：右上角随时打开，12 枚徽章（2 张身份卡 + 7 张如果卡 + 情书火漆印 + 心动满格 + 隐藏款）加 1 枚生日限定章；集齐 12 枚解锁「小猪的隐藏告白」证书。
+- **会自己响的小情歌**：Web Audio 现场合成的音乐盒，无外部音频；另有生日歌。
+- **鼠标爱心拖尾、贴纸胶带拼贴、响应式布局、键盘可达、`prefers-reduced-motion`、无外部 CDN、自托管字体子集**。
+- **收集进度只保存在本机浏览器**（`localStorage`，前缀 `xzb2:`），不上传任何地方。
 
 ## 本地预览
 
@@ -34,6 +50,48 @@ npx serve .
 ```
 
 然后打开 <http://localhost:8000>。直接双击 `index.html` 也能看，但通过本地服务器打开时字体的加载和音频行为最接近线上效果。
+
+调试用的小参数：
+
+- `?nointro=1`：跳过开屏礼物（同一标签页拆过一次后也会自动跳过）
+- `?birthday=1`：强制进入 12.28 生日模式，方便提前预览
+
+## 目录结构
+
+```text
+.
+├── index.html                  # 单页结构、全部文案
+├── assets/
+│   ├── css/style.css           # 样式、动效、响应式
+│   ├── js/main.js              # 交互、收集册、生日、音乐盒
+│   ├── img/                    # 主视觉、角色、七幅场景、生日插画、分享卡片
+│   │   └── thumbs/             # 收集册徽章小缩略图
+│   └── fonts/                  # 自托管字体子集与 OFL 授权文本
+├── .github/workflows/pages.yml # GitHub Pages 自动部署
+├── site.webmanifest
+├── .nojekyll
+├── .gitignore
+└── README.md
+```
+
+`_raw/` 是制作过程中的原图、字体源文件与工作稿（含 `_raw/new/` 生成脚本），已写入 `.gitignore`，不会进入仓库或 Pages 构建产物。
+
+## 想改成你们自己的版本
+
+| 想改什么 | 去哪里改 |
+| --- | --- |
+| 标题、正文、信的内容 | `index.html`（情书在 `#letterDialog`，生日信在 `#bdayLetter`） |
+| 七个「如果」的标题、回答、备注 | `assets/js/main.js` 中的 `WORLDS` 数组 |
+| 戳一戳台词 | `assets/js/main.js` 中的 `CARD_LINES` |
+| 悄悄话与心动彩蛋 | `assets/js/main.js` 中的 `whispers`、`heartMilestones` |
+| 生日特权卡 | `assets/js/main.js` 中的 `COUPONS` 数组 |
+| 生日日期 | `assets/js/main.js` 中的 `BIRTH`（默认 2001-12-28） |
+| 配色、字体、圆角、间距 | `assets/css/style.css` 顶部的 `:root` 变量 |
+| 插画 | 替换 `assets/img/hero.webp`、`lulu-portrait.webp`、`lumei-portrait.webp`、`world-01.webp` ~ `world-07.webp`、`birthday.webp`、`about-pair.webp`，以及 `thumbs/` 里对应的缩略图 |
+| 小情歌 / 生日歌旋律 | `assets/js/main.js` 中的 `MusicBox` → `SONGS` |
+| 分享卡片 | 替换 `assets/img/og-cover.jpg`（1200×630），并同步 `index.html` 里的 `og:image`、`twitter:image` |
+
+> 小提示：修改中文文案后，自托管字体是只包含现有文案的子集；新出现的生僻字会自动回退到系统字体。如果希望新文案也完全使用定制字体，可以重新做一次字体子集化。字体文件位于 `assets/fonts/`。
 
 ## 已经挂到 GitHub Pages
 
@@ -77,50 +135,16 @@ git push
 <meta property="og:image" content="https://<你的用户名>.github.io/assets/img/og-cover.jpg">
 ```
 
-## 想改成你们自己的版本
-
-| 想改什么 | 去哪里改 |
-| --- | --- |
-| 标题、正文、信的内容 | `index.html` |
-| 七个「如果」的标题、回答、备注 | `assets/js/main.js` 中的 `worlds` 数组 |
-| 配色、字体、圆角、间距 | `assets/css/style.css` 顶部的 `:root` 变量 |
-| 初始心动值（默认 520） | `assets/js/main.js` 中的 `let heartCount = 520` |
-| 七幅插画 | 替换 `assets/img/world-01.webp` ~ `world-07.webp` |
-| 首页大图、关于页照片 | `assets/img/hero.webp`、`assets/img/about-pair.webp` |
-| 信纸里的落款和情话 | `index.html` 的 `#letterDialog` |
-| 小情歌旋律 | `assets/js/main.js` 中的 `chords` 和 `melody` 数组 |
-
-> 小提示：修改中文文案后，自托管字体是只包含现有文案的子集；新出现的生僻字会自动回退到系统字体。如果希望新文案也完全使用定制字体，可以重新运行字体子集化。字体文件位于 `assets/fonts/`。
-
-## 目录结构
-
-```text
-.
-├── index.html                  # 单页结构、全部文案
-├── assets/
-│   ├── css/style.css           # 样式、动效、响应式
-│   ├── js/main.js              # 交互、音频、动画逻辑
-│   ├── img/                    # 插画、图标、分享卡片
-│   └── fonts/                  # 自托管字体子集与 OFL 授权文本
-├── .github/workflows/pages.yml # GitHub Pages 自动部署
-├── site.webmanifest
-├── .nojekyll
-├── .gitignore
-└── README.md
-```
-
-`_raw/` 是制作过程中的大图、字体源文件和工作稿，已写入 `.gitignore`，不会进入仓库或 Pages 构建产物。
-
 ## 字体与插画
 
-- **字体**：Ma Shan Zheng（马善政毛笔楷书）、ZCOOL XiaoWei（站酷小薇）、Noto Serif SC、Cormorant Garamond，均以 SIL Open Font License 授权，已按本站文案子集化后自托管；授权文本见 `assets/fonts/licenses/`。
-- **插画**：基于「噜噜和噜妹」毛绒形象生成的 7 幅场景插画与 1 张首页主视觉，保存在 `assets/img/`。
+- **字体**：Ma Shan Zheng（马善政毛笔楷书）、ZCOOL XiaoWei（站酷小薇）、Noto Serif SC、Cormorant Garamond，均以 SIL Open Font License 授权，按本站文案子集化后自托管；授权文本见 `assets/fonts/licenses/`。
+- **插画**：小猪噜噜 / Kitty 满满 / 七幅「如果」场景 / 生日场景等，参考「水豚噜噜」与「噜妹」的公开形象气质重新设计生成，保存在 `assets/img/`。
 - **音乐**：全部由 `assets/js/main.js` 中的 Web Audio 代码现场合成，不使用采样。
-- **图标与装饰**：手写 SVG，无第三方图标库。
+- **图标与装饰**：手写 SVG / CSS，无第三方图标库。
 
 ## 说明
 
-这是一个写给「宝宝」的私人小主页。欢迎参考代码和布局，但请把插画与文案留给噜噜和噜妹；不要直接搬运去商用或冒充原创。
+这是一个写给「满满」的私人小主页。欢迎参考代码和布局，但请把插画与文案留给噜噜和满满；不要直接搬运去商用或冒充原创。「水豚噜噜 / 噜妹」相关形象版权归原作者所有，本站仅作私人、非商业用途。
 
 ---
 

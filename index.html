@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>小猪爱宝宝 · 噜噜和噜妹的小宇宙</title>
-  <meta name="description" content="这里是噜噜和噜妹的小小宇宙：一条围巾、七个「如果」，和数不清、想和你一起过的明天。小猪永远爱宝宝。">
-  <meta name="author" content="小猪">
-  <meta name="theme-color" content="#fff7ee">
+  <title>小猪爱宝宝 · 噜噜和满满的收集册</title>
+  <meta name="description" content="一只头顶橘子的小猪噜噜，一只戴蝴蝶结的 Kitty 满满。七个「如果」、一封情书、一本会发光的收集册，还有给满满的 12.28 生日惊喜。小猪永远爱宝宝。">
+  <meta name="author" content="小猪噜噜">
+  <meta name="theme-color" content="#fff8ee">
   <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:site_name" content="小猪爱宝宝">
   <meta property="og:url" content="https://xiaozhuaibaobao.github.io/">
-  <meta property="og:title" content="小猪爱宝宝 · 噜噜和噜妹的小宇宙">
-  <meta property="og:description" content="一条围巾，七个「如果」，和数不清的明天。欢迎来到小猪爱宝宝的小宇宙。">
+  <meta property="og:title" content="小猪爱宝宝 · 噜噜和满满的收集册">
+  <meta property="og:description" content="一只头顶橘子的小猪，一只戴蝴蝶结的 Kitty，把普通日子过成想收藏的样子。七个如果、一封情书，还有给满满的生日惊喜。">
   <meta property="og:image" content="https://xiaozhuaibaobao.github.io/assets/img/og-cover.jpg">
-  <meta property="og:image:alt" content="噜噜和噜妹围着同一条红围巾，坐在夕阳下的草地上">
+  <meta property="og:image:alt" content="小猪噜噜和 Kitty 满满围着同一条红围巾，在夕阳下靠在一起">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="小猪爱宝宝 · 噜噜和噜妹的小宇宙">
-  <meta name="twitter:description" content="一条围巾，七个「如果」，和数不清的明天。">
+  <meta name="twitter:title" content="小猪爱宝宝 · 噜噜和满满的收集册">
+  <meta name="twitter:description" content="七个如果、一封情书、一本收集册，和给满满的生日惊喜。">
   <meta name="twitter:image" content="https://xiaozhuaibaobao.github.io/assets/img/og-cover.jpg">
-  <meta name="twitter:image:alt" content="小猪爱宝宝分享卡片：噜噜和噜妹围着红围巾，坐在夕阳里">
+  <meta name="twitter:image:alt" content="小猪噜噜和 Kitty 满满围着红围巾，坐在夕阳里">
   <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="./site.webmanifest">
   <link rel="canonical" href="https://xiaozhuaibaobao.github.io/">
@@ -31,13 +31,20 @@
   <link rel="stylesheet" href="./assets/css/style.css">
   <script>
     document.documentElement.classList.add('js');
-    // If the main script never arrives, never leave the stories hidden.
+    try {
+      if (sessionStorage.getItem('xzb2:intro') === '1' || /[?&]nointro=1/.test(location.search)) {
+        document.documentElement.classList.add('no-intro');
+      }
+    } catch (error) { /* private mode */ }
+    // If the main script never arrives, never leave the story hidden.
     window.setTimeout(function () {
       if (!document.documentElement.classList.contains('is-ready')) {
         document.documentElement.classList.remove('js');
+        document.documentElement.classList.add('no-intro');
       }
-    }, 4000);
+    }, 4500);
   </script>
+  <noscript><style>.intro{display:none!important}</style></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -62,42 +69,74 @@
       <path d="M12 1.8l2 6.5 6.2 1.7-6.2 1.8L12 18.2l-2-6.4L3.8 10 10 8.3 12 1.8Z" fill="currentColor"/>
       <path d="M19.5 15.2l.8 2.3 2.2.6-2.2.7-.8 2.4-.8-2.4-2.2-.7 2.2-.6.8-2.3Z" fill="currentColor" opacity=".65"/>
     </symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24">
+      <path d="M4 11h16v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19.5V11Zm-1-4.5h18V10H3V6.5ZM12 6.5V21M12 6.5C10 3 6.5 2.6 6.5 4.8 6.5 6.5 9.5 6.5 12 6.5Zm0 0c2-3.5 5.5-3.9 5.5-1.7 0 1.7-3 1.7-5.5 1.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-album" viewBox="0 0 24 24">
+      <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5V4.5ZM5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3M9 8h6M9 11.5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
   </svg>
 
+  <!-- ============ INTRO GIFT CURTAIN ============ -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-inner">
+      <p class="eyebrow intro-eyebrow"><span class="eyebrow-dot"></span>A LITTLE GIFT FOR MANMAN</p>
+      <div class="intro-gift" aria-hidden="true">
+        <span class="intro-gift-lid"></span>
+        <span class="intro-gift-body"></span>
+        <span class="intro-gift-ribbon"></span>
+        <span class="intro-gift-bow">🎀</span>
+        <span class="intro-gift-tag hand">给满满</span>
+      </div>
+      <h1 class="intro-title" id="introTitle">有一份礼物，<br>想亲手交给<span class="brush">满满</span>。</h1>
+      <p class="intro-sub">拆开它，小猪和满满的故事就从这里开始。</p>
+      <button class="btn btn--primary intro-btn" id="introBtn" type="button">
+        <span>拆开礼物</span>
+        <svg aria-hidden="true"><use href="#i-gift"></use></svg>
+      </button>
+      <p class="intro-note">（里面藏了好多小惊喜，慢慢逛）</p>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-wrap">
       <a class="brand" href="#hero" aria-label="小猪爱宝宝，回到首页">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64">
-            <rect width="64" height="64" rx="20" fill="#FFE4D4"/>
-            <path d="M15 25c-3-7 4-12 9-7l3 4h10l3-4c5-5 12 0 9 7" fill="#F6A23C"/>
-            <circle cx="32" cy="34" r="20" fill="#F9B24E"/>
-            <circle cx="25" cy="31" r="3.2" fill="#3B202B"/>
-            <circle cx="39" cy="31" r="3.2" fill="#3B202B"/>
-            <circle cx="26" cy="30" r="1" fill="#fff"/>
-            <circle cx="40" cy="30" r="1" fill="#fff"/>
-            <ellipse cx="32" cy="39" rx="8.5" ry="6.5" fill="#FFD7BF"/>
-            <circle cx="29.2" cy="39" r="1.2" fill="#3B202B"/>
-            <circle cx="34.8" cy="39" r="1.2" fill="#3B202B"/>
-            <path d="M29 44c1.8 2 4.2 2 6 0" fill="none" stroke="#3B202B" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M31 16c1-2.4 3.2-2.4 4.4-.2l-.8 4h-3z" fill="#6BB05C"/>
-            <circle cx="32" cy="13.5" r="2.6" fill="#F7A23C"/>
+            <rect width="64" height="64" rx="20" fill="#FFE7D2"/>
+            <ellipse cx="15" cy="24" rx="5" ry="6.2" fill="#FFC24B" transform="rotate(-25 15 24)"/>
+            <ellipse cx="49" cy="24" rx="5" ry="6.2" fill="#FFC24B" transform="rotate(25 49 24)"/>
+            <circle cx="32" cy="37" r="20" fill="#FFC24B"/>
+            <ellipse cx="32" cy="43" rx="13" ry="10" fill="#F58A3C"/>
+            <ellipse cx="32" cy="41" rx="5.5" ry="4" fill="#FFA766"/>
+            <ellipse cx="30" cy="41" rx="1.1" ry="1.4" fill="#5A2B1E"/><ellipse cx="34" cy="41" rx="1.1" ry="1.4" fill="#5A2B1E"/>
+            <circle cx="23" cy="31" r="2.6" fill="#3B202B"/><circle cx="41" cy="31" r="2.6" fill="#3B202B"/>
+            <circle cx="23.8" cy="30.2" r=".9" fill="#fff"/><circle cx="41.8" cy="30.2" r=".9" fill="#fff"/>
+            <ellipse cx="32" cy="12" rx="7" ry="5.5" fill="#FF8A2B"/>
+            <path d="M32 7c1-2.4 3.8-2.6 4.8-1.4-1.6 0-2.8.8-3.4 2z" fill="#6BB05C"/>
           </svg>
         </span>
         <span class="brand-text">
           <span class="brand-name">小猪爱宝宝</span>
-          <span class="brand-sub">LU LU &amp; LU MEI</span>
+          <span class="brand-sub">LU LU &amp; MAN MAN</span>
         </span>
       </a>
 
       <nav class="site-nav" aria-label="主导航">
-        <a href="#about" data-nav>故事</a>
+        <a href="#about" data-nav>我们</a>
         <a href="#worlds" data-nav>七个如果</a>
         <a href="#diary" data-nav>红线日记</a>
+        <a href="#birthday" data-nav>生日</a>
         <a href="#letter" data-nav>情书</a>
       </nav>
 
       <div class="nav-actions">
+        <button class="album-btn" id="albumOpen" type="button" aria-haspopup="dialog" aria-controls="albumDrawer" aria-label="打开我们的收集册">
+          <svg aria-hidden="true"><use href="#i-album"></use></svg>
+          <span class="album-btn-text">收集册</span>
+          <span class="album-btn-count" id="albumCount">0/12</span>
+        </button>
         <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="播放小情歌">
           <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span class="music-toggle-text">小情歌</span>
@@ -113,15 +152,16 @@
     <div class="mobile-menu-inner">
       <p class="eyebrow">A LITTLE UNIVERSE OF US</p>
       <nav class="mobile-nav" aria-label="移动端导航">
-        <a href="#about"><span>01</span>我们的故事</a>
+        <a href="#about"><span>01</span>我们是谁</a>
         <a href="#worlds"><span>02</span>七个如果</a>
         <a href="#diary"><span>03</span>红线日记</a>
-        <a href="#letter"><span>04</span>一封情书</a>
-        <a href="#pulse"><span>05</span>把喜欢存起来</a>
+        <a href="#birthday"><span>04</span>满满的生日</a>
+        <a href="#letter"><span>05</span>一封情书</a>
+        <a href="#pulse"><span>06</span>把喜欢存起来</a>
       </nav>
       <div class="mobile-menu-foot">
         <p class="hand">小猪永远爱宝宝</p>
-        <p>LU LU &amp; LU MEI · EST. FOREVER</p>
+        <p>LU LU &amp; MAN MAN · EST. FOREVER</p>
       </div>
     </div>
     <span class="mobile-menu-deco hand" aria-hidden="true">爱</span>
@@ -131,14 +171,12 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="hero" aria-labelledby="heroTitle">
       <div class="hero-bg" aria-hidden="true">
-        <img class="hero-bg-img" src="./assets/img/hero.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">
+        <img class="hero-bg-img" src="./assets/img/hero.webp" width="1792" height="1024" alt="" fetchpriority="high" decoding="async">
         <div class="hero-wash"></div>
-        <div class="hero-glow"></div>
       </div>
 
       <div class="hero-deco" aria-hidden="true">
         <span class="deco-star deco-star--1">✦</span>
-        <span class="deco-star deco-star--2">✦</span>
         <span class="deco-heart deco-heart--1">♥</span>
         <span class="deco-heart deco-heart--2">♥</span>
       </div>
@@ -147,49 +185,54 @@
         <div class="hero-copy">
           <p class="eyebrow hero-eyebrow">
             <span class="eyebrow-dot"></span>
-            A LITTLE UNIVERSE OF US
+            FOR MANMAN
             <span class="eyebrow-slash">/</span>
-            VOL. 01
+            A LITTLE UNIVERSE OF US
           </p>
           <h1 class="hero-title" id="heroTitle" aria-label="小猪爱宝宝">
             <span class="title-row title-row--one">小猪</span>
             <span class="title-row title-row--two">爱<span class="title-baobao">宝宝<svg class="title-scribble" viewBox="0 0 300 34" aria-hidden="true"><path d="M7 21C58 5 108 30 166 14c37-10 83-12 127 2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M205 30c12-1 25-4 37-10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span></span>
+            <span class="hero-sticker hand" aria-hidden="true">宝宝 = 满满</span>
           </h1>
           <p class="hero-lead">
-            这里是噜噜和噜妹的小小宇宙。<br>
-            装下一条围巾、七个「如果」，<br class="only-desktop">
-            和数不清、想和你一起过的明天。
+            一只头顶橘子的小猪，<br>
+            一只戴蝴蝶结的 Kitty，<br class="only-desktop">
+            把普通的日子，过成想收藏的样子。
           </p>
           <div class="hero-actions">
             <a class="btn btn--primary" href="#about">
-              <span>推开我们的小宇宙</span>
+              <span>翻开我们的收集册</span>
               <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
             </a>
-            <button class="btn btn--listen" id="heroMusic" type="button" aria-pressed="false">
+            <button class="btn btn--ghost" id="heroMusic" type="button" aria-pressed="false">
               <span class="play-icon" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="hero-music-label">听首小情歌</span>
             </button>
           </div>
           <div class="hero-meta">
             <span class="meta-chip"><span class="meta-dot"></span>今日份的喜欢：已满格</span>
-            <span class="meta-people">噜噜 <span class="hand">×</span> 噜妹</span>
+            <span class="meta-people">噜噜 <span class="hand">♥</span> 满满</span>
           </div>
+          <a class="hero-bday" id="heroBirthdayLink" href="#birthday">
+            <span class="hero-bday-icon" aria-hidden="true">🎂</span>
+            <span id="heroBirthdayText">距离满满的生日还有 <strong id="heroBirthdayDays">—</strong> 天</span>
+            <svg aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
         </div>
 
         <div class="hero-mobile-art" aria-hidden="true">
-          <img src="./assets/img/hero.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async">
-          <span class="art-caption hand">在云朵上晒太阳</span>
+          <img src="./assets/img/hero-mobile.webp" width="1032" height="1024" alt="" loading="lazy" decoding="async">
+          <span class="art-caption hand">有你在的每一天，都是好天气。</span>
         </div>
 
         <div class="hero-float" aria-hidden="true">
-          <div class="float-card float-card--love">
+          <div class="float-card">
             <span class="float-kicker">TODAY'S MOOD</span>
             <span class="float-main hand">今天也很爱你</span>
             <span class="float-heart">♥</span>
           </div>
           <span class="float-star float-star--a">✦</span>
           <span class="float-star float-star--b">✦</span>
-          <span class="float-star float-star--c">·</span>
         </div>
 
         <a class="hero-scroll" href="#about" aria-label="向下滚动，看看我们的故事">
@@ -205,15 +248,17 @@
         <div class="ticker-group">
           <span>小猪永远爱宝宝</span><svg><use href="#i-spark"></use></svg>
           <span>要一直一直在一起</span><svg><use href="#i-spark"></use></svg>
-          <span>一条围巾，两个人</span><svg><use href="#i-spark"></use></svg>
+          <span>噜噜 ♥ 满满</span><svg><use href="#i-spark"></use></svg>
           <span>七个如果，一个答案</span><svg><use href="#i-spark"></use></svg>
+          <span>今天也比昨天更喜欢你</span><svg><use href="#i-spark"></use></svg>
           <span>明天见，每天见</span><svg><use href="#i-spark"></use></svg>
         </div>
         <div class="ticker-group">
           <span>小猪永远爱宝宝</span><svg><use href="#i-spark"></use></svg>
           <span>要一直一直在一起</span><svg><use href="#i-spark"></use></svg>
-          <span>一条围巾，两个人</span><svg><use href="#i-spark"></use></svg>
+          <span>噜噜 ♥ 满满</span><svg><use href="#i-spark"></use></svg>
           <span>七个如果，一个答案</span><svg><use href="#i-spark"></use></svg>
+          <span>今天也比昨天更喜欢你</span><svg><use href="#i-spark"></use></svg>
           <span>明天见，每天见</span><svg><use href="#i-spark"></use></svg>
         </div>
       </div>
@@ -224,10 +269,10 @@
       <div class="container">
         <div class="section-head">
           <div class="section-head-main reveal">
-            <p class="eyebrow">01 / ABOUT US</p>
-            <h2 class="section-title" id="aboutTitle">不是故事的开头，<br>是故事的<span class="brush">每一天</span>。</h2>
+            <p class="eyebrow">01 / WHO WE ARE</p>
+            <h2 class="section-title" id="aboutTitle">一只小猪，一只 Kitty，<br>刚好凑成一个<span class="brush">我们</span>。</h2>
           </div>
-          <p class="section-lead reveal">我们没什么惊天动地的大事。只是把「我」慢慢说成了「我们」，把普通日子，一天一天过成了想收藏的样子。</p>
+          <p class="section-lead reveal">噜噜是只头顶橘子的小猪，满满是只戴蝴蝶结的 Kitty。两个小朋友凑在一起，连发呆都是甜的。</p>
         </div>
 
         <div class="about-grid">
@@ -235,18 +280,15 @@
             <div class="about-backdrop" aria-hidden="true"></div>
             <figure class="about-photo">
               <div class="about-photo-inner">
-                <img src="./assets/img/about-pair.webp" width="952" height="1022" alt="噜噜和噜妹围着同一条红色围巾，靠在一起" loading="lazy" decoding="async">
+                <img src="./assets/img/about-pair.webp" width="1024" height="1280" alt="小猪噜噜和 Kitty 满满脸贴着脸抱在一起" loading="lazy" decoding="async">
               </div>
               <figcaption>
-                <span class="hand">噜噜 × 噜妹</span>
+                <span class="hand">噜噜 × 满满</span>
                 <span class="photo-caption">NO. 001 · 永远在一起</span>
               </figcaption>
               <span class="tape tape--photo" aria-hidden="true"></span>
               <span class="sticker sticker--orange" aria-hidden="true">橘子味</span>
-            </figure>
-            <figure class="about-mini">
-              <img src="./assets/img/world-03.webp" width="1024" height="1024" alt="冬天的雪地里，噜噜和噜妹共用一条红色围巾" loading="lazy" decoding="async">
-              <figcaption class="hand">冬天的第一场雪</figcaption>
+              <span class="sticker sticker--sweet" aria-hidden="true">甜度超标</span>
             </figure>
             <span class="about-scribble hand" aria-hidden="true">forever &amp; ever</span>
             <span class="about-doodle" aria-hidden="true">
@@ -255,71 +297,94 @@
           </div>
 
           <div class="about-copy">
-            <p class="about-lede reveal">这是一份不太正经的自我介绍，也是一份很认真的喜欢。</p>
-            <p class="reveal">小猪，圆滚滚，头顶一颗小橘子，最大的本事是把宝宝放在心上。宝宝，软乎乎，笑起来眼睛会弯成月牙，最大的本事是让小猪觉得，今天也值得。</p>
+            <p class="about-lede reveal">先认真介绍一下——这位圆滚滚的是小猪，大名噜噜；这位软乎乎的是宝宝，也就是噜妹，还被小猪偷偷叫做「满满」。</p>
+            <p class="reveal">小猪慢吞吞、情绪稳定，唯独在「喜欢满满」这件事上，一秒都等不了。满满有点小傲娇，嘴上不饶人，其实最好哄：一块草莓蛋糕，或者一个抱抱。</p>
 
             <div class="people">
-              <article class="person person--boy reveal">
-                <div class="person-head">
-                  <span class="person-face" aria-hidden="true">
-                    <svg viewBox="0 0 72 72">
-                      <circle cx="14" cy="24" r="8" fill="#F6A23C"/><circle cx="58" cy="24" r="8" fill="#F6A23C"/>
-                      <circle cx="36" cy="38" r="27" fill="#F9B24E"/>
-                      <circle cx="27" cy="35" r="4.5" fill="#3B202B"/><circle cx="45" cy="35" r="4.5" fill="#3B202B"/>
-                      <circle cx="28.4" cy="33.6" r="1.4" fill="#fff"/><circle cx="46.4" cy="33.6" r="1.4" fill="#fff"/>
-                      <ellipse cx="36" cy="45" rx="11" ry="8" fill="#FFD7BF"/>
-                      <circle cx="32.2" cy="45" r="1.6" fill="#3B202B"/><circle cx="39.8" cy="45" r="1.6" fill="#3B202B"/>
-                      <path d="M32 51c2.4 2.6 5.6 2.6 8 0" fill="none" stroke="#3B202B" stroke-width="1.7" stroke-linecap="round"/>
-                      <path d="M34 14c1-2.6 3.6-2.6 5 0l-1 4h-3z" fill="#6BB05C"/><circle cx="36.5" cy="10" r="3.2" fill="#F7A23C"/>
-                    </svg>
-                  </span>
-                  <div>
+              <article class="person person--pig reveal" data-card="lulu">
+                <div class="person-inner">
+                  <div class="person-face person-face--front">
+                    <div class="person-media">
+                      <img src="./assets/img/lulu-portrait.webp" width="1024" height="1024" alt="小猪噜噜：金黄色圆滚滚的小猪，头顶一颗橘子，穿着橘白条纹衫和蓝色短裤" loading="lazy" decoding="async">
+                      <button class="char-tap" type="button" aria-label="戳一戳小猪噜噜，听他说句话"></button>
+                      <button class="orange-hit" id="orangeHit" type="button" aria-label="点一点噜噜头顶的橘子"></button>
+                      <span class="char-bubble" aria-live="polite"></span>
+                    </div>
                     <p class="person-role">HE / 他</p>
                     <h3>小猪 <span class="hand">噜噜</span></h3>
+                    <p class="person-sub">小猪形态 × 水豚噜噜</p>
+                    <p class="person-desc">头顶一颗小橘子，圆滚滚，走起路来慢吞吞。</p>
+                    <ul class="person-tags" aria-label="小猪的关键词">
+                      <li># 头顶橘子</li><li># 条纹衫</li><li># 只对满满着急</li>
+                    </ul>
+                    <button class="flip-btn" type="button" aria-pressed="false">翻到他的另一面 <span aria-hidden="true">↻</span></button>
                   </div>
-                  <span class="person-num" aria-hidden="true">01</span>
+                  <div class="person-face person-face--back">
+                    <div>
+                      <p class="person-back-kicker">THE OTHER SIDE</p>
+                      <h3 class="person-back-title">水豚 <span class="hand">噜噜</span></h3>
+                      <p class="person-desc">平时情绪稳定，天塌下来都能先睡一觉；一碰到满满的事，立刻清醒。</p>
+                      <p class="person-quote hand">「噜噜，是一种慢吞吞的喜欢。」</p>
+                      <ul class="person-tags" aria-label="噜噜的关键词">
+                        <li># 小橘子</li><li># 慢半拍</li><li># 满眼是她</li>
+                      </ul>
+                    </div>
+                    <button class="flip-btn" type="button" aria-pressed="true">翻回来 <span aria-hidden="true">↺</span></button>
+                  </div>
                 </div>
-                <p>负责想你、抱你，把最后一块蛋糕留给你。</p>
-                <ul class="person-tags" aria-label="小猪的关键词">
-                  <li># 橘子头</li><li># 红围巾</li><li># 宝宝脑</li>
-                </ul>
               </article>
 
-              <article class="person person--girl reveal">
-                <div class="person-head">
-                  <span class="person-face" aria-hidden="true">
-                    <svg viewBox="0 0 72 72">
-                      <path d="M14 21c0-9 9-14 16-8-7 1-11 5-12 12zM58 21c0-9-9-14-16-8 7 1 11 5 12 12z" fill="#F7A6B8"/>
-                      <circle cx="36" cy="39" r="25" fill="#FFE7C9"/>
-                      <circle cx="22" cy="26" r="7" fill="#FFE7C9"/><circle cx="50" cy="26" r="7" fill="#FFE7C9"/>
-                      <path d="M27 21c2-3 6-3 8 0M37 21c2-3 6-3 8 0" fill="none" stroke="#3B202B" stroke-width="2" stroke-linecap="round"/>
-                      <path d="M27 37c2.4 3 6 3 8.4 0M42 37c2.4 3 6 3 8.4 0" fill="none" stroke="#3B202B" stroke-width="2.2" stroke-linecap="round"/>
-                      <ellipse cx="23" cy="45" rx="5" ry="3.4" fill="#F9B9C4" opacity=".7"/><ellipse cx="49" cy="45" rx="5" ry="3.4" fill="#F9B9C4" opacity=".7"/>
-                      <path d="M32 49c2.5 3.6 5.5 3.6 8 0-2.5-1.6-5.5-1.6-8 0Z" fill="#E9647D"/>
-                      <path d="M48 45c-4 0-8 2-8 5 0 3 4 5 8 5s8-2 8-5c0-3-4-5-8-5Z" fill="#F6A3B4"/>
-                      <circle cx="48" cy="50" r="3" fill="#E9647D"/>
-                    </svg>
-                  </span>
-                  <div>
+              <article class="person person--kitty reveal" data-card="lumei">
+                <div class="person-inner">
+                  <div class="person-face person-face--front">
+                    <div class="person-media">
+                      <img src="./assets/img/lumei-portrait.webp" width="1024" height="1024" alt="Hello Kitty 版噜妹：白色小猫，粉色蝴蝶结，粉色蕾丝连衣裙，脸颊粉粉的" loading="lazy" decoding="async">
+                      <button class="char-tap" type="button" aria-label="戳一戳 Kitty 满满，听她说句话"></button>
+                      <span class="char-bubble" aria-live="polite"></span>
+                    </div>
                     <p class="person-role">SHE / 她</p>
-                    <h3>宝宝 <span class="hand">噜妹</span></h3>
+                    <h3>Kitty <span class="hand">宝宝</span></h3>
+                    <p class="person-sub">Hello Kitty × 噜妹（满满）</p>
+                    <p class="person-desc">粉蝴蝶结、粉色小裙子，笑起来眼睛弯成月牙。</p>
+                    <ul class="person-tags" aria-label="满满的关键词">
+                      <li># 粉蝴蝶结</li><li># 小傲娇</li><li># 被偏爱</li>
+                    </ul>
+                    <button class="flip-btn" type="button" aria-pressed="false">翻到她的另一面 <span aria-hidden="true">↻</span></button>
                   </div>
-                  <span class="person-num" aria-hidden="true">02</span>
+                  <div class="person-face person-face--back">
+                    <div>
+                      <p class="person-back-kicker">THE OTHER SIDE</p>
+                      <h3 class="person-back-title">噜妹 <span class="hand">满满</span></h3>
+                      <p class="person-desc">奶凶奶凶的，生气了要哄，哄一下就好；被小猪放在心尖上，是她的专属特权。</p>
+                      <p class="person-quote hand">「哼，今天也最喜欢你啦。」</p>
+                      <ul class="person-tags" aria-label="满满的关键词">
+                        <li># 满满</li><li># 好哄</li><li># 唯一</li>
+                      </ul>
+                    </div>
+                    <button class="flip-btn" type="button" aria-pressed="true">翻回来 <span aria-hidden="true">↺</span></button>
+                  </div>
                 </div>
-                <p>负责可爱、开心，和稳稳地接住小猪所有的喜欢。</p>
-                <ul class="person-tags" aria-label="宝宝的关键词">
-                  <li># 粉蝴蝶结</li><li># 月牙眼</li><li># 被偏爱</li>
-                </ul>
               </article>
             </div>
 
+            <div class="identity-map reveal">
+              <span class="id-pill">🐷 小猪 = <b>噜噜</b></span>
+              <span class="id-arrow" aria-hidden="true">↔</span>
+              <span class="id-pill id-pill--pink">🎀 Hello Kitty = 宝宝 = 噜妹 = <b>满满</b></span>
+            </div>
+            <p class="identity-note reveal">为什么叫满满？因为小猪的心里，自从有了她，就再也没空过。</p>
+
             <div class="stats reveal" aria-label="我们的小宇宙">
+              <div class="stat">
+                <span class="stat-num">02</span>
+                <span class="stat-label">只小朋友</span>
+              </div>
               <div class="stat">
                 <span class="stat-num" data-count="7" data-pad="2">07</span>
                 <span class="stat-label">个「如果」</span>
               </div>
               <div class="stat">
-                <span class="stat-num" data-count="1" data-pad="2">01</span>
+                <span class="stat-num">01</span>
                 <span class="stat-label">条红围巾</span>
               </div>
               <div class="stat">
@@ -327,6 +392,7 @@
                 <span class="stat-label">个明天</span>
               </div>
             </div>
+            <p class="about-tip reveal">小提示：戳戳他们的脸会说话；噜噜头顶的橘子，点一点好像有好事发生。</p>
           </div>
         </div>
       </div>
@@ -343,40 +409,47 @@
             <p class="eyebrow">02 / SEVEN WHAT-IFS</p>
             <h2 class="section-title" id="worldsTitle">如果世界有七种意外，<br>我只准备了一个<span class="brush">答案</span>。</h2>
           </div>
-          <p class="section-lead reveal">不管发生什么，都要一直一直在一起。选一个<span class="nowrap">「如果」</span>，看看我们的小宇宙怎么回答。</p>
+          <p class="section-lead reveal">不管发生什么，都要一直一直在一起。选一个「如果」，看看我们的小宇宙怎么回答。</p>
+        </div>
+
+        <div class="world-progress reveal">
+          <span>如果卡收集 · 已点亮 <strong id="worldCollected">0</strong> / 7</span>
+          <span class="world-dots" id="worldDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="world-progress-hint">每看一个如果，就收下一张卡片</span>
         </div>
 
         <div class="world-stage reveal" id="worldStage">
           <div class="world-visual">
             <div class="world-slides" id="worldSlides">
               <figure class="world-slide is-active" data-world="0">
-                <img src="./assets/img/world-01.webp" width="1024" height="1024" alt="日落的山坡上，噜噜和噜妹靠着分享一块草莓蛋糕" decoding="async">
+                <img src="./assets/img/world-01.webp" width="1024" height="1024" alt="夕阳的山坡上，小猪噜噜和 Kitty 满满分吃最后一块草莓蛋糕" decoding="async">
               </figure>
               <figure class="world-slide" data-world="1">
-                <img src="./assets/img/world-02.webp" width="1024" height="1024" alt="雨夜的街道上，噜噜为噜妹撑着一把透明雨伞" decoding="async">
+                <img src="./assets/img/world-02.webp" width="1024" height="1024" alt="雨夜的街道上，小猪噜噜举着透明雨伞，伞整个歪向 Kitty 满满" loading="lazy" decoding="async">
               </figure>
               <figure class="world-slide" data-world="2">
-                <img src="./assets/img/world-03.webp" width="1024" height="1024" alt="飘雪的夜晚，噜噜和噜妹共用一条红色围巾" decoding="async">
+                <img src="./assets/img/world-03.webp" width="1024" height="1024" alt="飘雪的夜晚，小猪噜噜和 Kitty 满满共用一条珊瑚红围巾" loading="lazy" decoding="async">
               </figure>
               <figure class="world-slide" data-world="3">
-                <img src="./assets/img/world-04.webp" width="1024" height="1024" alt="两扇亮着灯的窗，一根红线跨越星空把它们连在一起" decoding="async">
+                <img src="./assets/img/world-04.webp" width="1024" height="1024" alt="星空下的两扇窗，一根发光的红线从噜噜的心牵到满满的心" loading="lazy" decoding="async">
               </figure>
               <figure class="world-slide" data-world="4">
-                <img src="./assets/img/world-05.webp" width="1024" height="1024" alt="噜噜和噜妹挤在月亮上，身后是发光的地球" decoding="async">
+                <img src="./assets/img/world-05.webp" width="1024" height="1024" alt="小猪噜噜和 Kitty 满满戴着透明头盔，挤在月亮上" loading="lazy" decoding="async">
               </figure>
               <figure class="world-slide" data-world="5">
-                <img src="./assets/img/world-06.webp" width="1024" height="1024" alt="变成老爷爷老奶奶的噜噜和噜妹，依然共用那条打着补丁的红围巾" decoding="async">
+                <img src="./assets/img/world-06.webp" width="1024" height="1024" alt="变成老爷爷老奶奶的噜噜和满满，依然围着那条打了补丁的红围巾" loading="lazy" decoding="async">
               </figure>
               <figure class="world-slide" data-world="6">
-                <img src="./assets/img/world-07.webp" width="1024" height="1024" alt="春天开满花的橘子园里，噜噜在树下等噜妹" decoding="async">
+                <img src="./assets/img/world-07.webp" width="1024" height="1024" alt="春天开满花的橘子园里，小猪噜噜捧着花等 Kitty 满满" loading="lazy" decoding="async">
               </figure>
             </div>
             <div class="world-visual-top">
               <span class="world-badge" id="worldBadge">IF · 01</span>
-              <span class="world-mini-label hand" id="worldLabel">世界末日</span>
+              <span class="world-stamp" id="worldStamp">★ 已点亮 · 如果卡 01</span>
             </div>
             <div class="world-visual-bottom">
-              <p class="hand" id="worldCaption">最后一秒，也要挨在一起。</p>
+              <span class="world-mini-label hand" id="worldLabel">世界末日</span>
+              <p class="hand" id="worldCaption">最后一勺，留给满满。</p>
             </div>
             <span class="world-corner" aria-hidden="true">✦</span>
           </div>
@@ -385,32 +458,18 @@
             <div class="world-copy" id="worldCopy" aria-live="polite">
               <p class="world-kicker" id="worldKicker">IF NO. 01</p>
               <h3 id="worldTitle">如果明天就是世界末日？</h3>
-              <p class="world-answer hand" id="worldAnswer">那就先吃完最后一块蛋糕，再一起逃。</p>
-              <p class="world-note" id="worldNote">末日的最后一秒，也要和你挨在一起。</p>
+              <p class="world-answer hand" id="worldAnswer">那就先把最后一块草莓蛋糕分着吃完，再一起逃。</p>
+              <p class="world-note" id="worldNote">天塌下来，也要先让你吃饱。</p>
             </div>
 
             <div class="world-tabs" id="worldTabs" role="tablist" aria-label="七个如果">
-              <button class="world-tab is-active" type="button" role="tab" aria-selected="true" data-world="0" id="worldTab0">
-                <span class="tab-num">01</span><span class="tab-label">世界末日</span><span class="tab-heart" aria-hidden="true">♥</span>
-              </button>
-              <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="1" id="worldTab1" tabindex="-1">
-                <span class="tab-num">02</span><span class="tab-label">超级大雨</span><span class="tab-heart" aria-hidden="true">♥</span>
-              </button>
-              <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="2" id="worldTab2" tabindex="-1">
-                <span class="tab-num">03</span><span class="tab-label">冷到不行</span><span class="tab-heart" aria-hidden="true">♥</span>
-              </button>
-              <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="3" id="worldTab3" tabindex="-1">
-                <span class="tab-num">04</span><span class="tab-label">隔着很远</span><span class="tab-heart" aria-hidden="true">♥</span>
-              </button>
-              <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="4" id="worldTab4" tabindex="-1">
-                <span class="tab-num">05</span><span class="tab-label">去了太空</span><span class="tab-heart" aria-hidden="true">♥</span>
-              </button>
-              <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="5" id="worldTab5" tabindex="-1">
-                <span class="tab-num">06</span><span class="tab-label">一起变老</span><span class="tab-heart" aria-hidden="true">♥</span>
-              </button>
-              <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="6" id="worldTab6" tabindex="-1">
-                <span class="tab-num">07</span><span class="tab-label">一切重来</span><span class="tab-heart" aria-hidden="true">♥</span>
-              </button>
+              <button class="world-tab is-active" type="button" role="tab" aria-selected="true" data-world="0" id="worldTab0"><span class="tab-num">01</span><span class="tab-label">世界末日</span><span class="tab-heart" aria-hidden="true">♥</span></button>
+              <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="1" id="worldTab1" tabindex="-1"><span class="tab-num">02</span><span class="tab-label">超级大雨</span><span class="tab-heart" aria-hidden="true">♥</span></button>
+              <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="2" id="worldTab2" tabindex="-1"><span class="tab-num">03</span><span class="tab-label">冷到不行</span><span class="tab-heart" aria-hidden="true">♥</span></button>
+              <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="3" id="worldTab3" tabindex="-1"><span class="tab-num">04</span><span class="tab-label">隔着很远</span><span class="tab-heart" aria-hidden="true">♥</span></button>
+              <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="4" id="worldTab4" tabindex="-1"><span class="tab-num">05</span><span class="tab-label">去了太空</span><span class="tab-heart" aria-hidden="true">♥</span></button>
+              <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="5" id="worldTab5" tabindex="-1"><span class="tab-num">06</span><span class="tab-label">一起变老</span><span class="tab-heart" aria-hidden="true">♥</span></button>
+              <button class="world-tab" type="button" role="tab" aria-selected="false" data-world="6" id="worldTab6" tabindex="-1"><span class="tab-num">07</span><span class="tab-label">一切重来</span><span class="tab-heart" aria-hidden="true">♥</span></button>
             </div>
 
             <div class="world-controls">
@@ -423,7 +482,7 @@
               <button class="world-auto" id="worldAuto" type="button" aria-pressed="true">
                 <span class="auto-dot" aria-hidden="true"></span><span id="worldAutoText">自动播放中</span>
               </button>
-              <span class="world-hint">点击切换 · ← → 也可以</span>
+              <span class="world-hint">点击切换 · 左右滑动也行</span>
             </div>
           </div>
         </div>
@@ -451,7 +510,7 @@
               <span class="timeline-tape" aria-hidden="true"></span>
               <div class="timeline-meta"><span class="timeline-num">壹</span><span class="timeline-page">PAGE 01</span></div>
               <h3>初见</h3>
-              <p>人群里第一眼看见你，后来就再也没移开过。原来真的有人，一出现就让世界安静下来。</p>
+              <p>人群里第一眼看见你，世界忽然安静了半拍。后来才知道，原来那就是心动的音量——很轻，却一直在响。</p>
               <span class="timeline-mark hand">第一页 · 心动</span>
             </div>
             <div class="timeline-knot" aria-hidden="true"><span>♥</span></div>
@@ -465,7 +524,7 @@
               <span class="timeline-tape" aria-hidden="true"></span>
               <div class="timeline-meta"><span class="timeline-num">贰</span><span class="timeline-page">PAGE 02</span></div>
               <h3>习惯</h3>
-              <p>开始记得你爱吃什么、怕什么，也开始把「我」说成「我们」。喜欢这件事，慢慢变成了日常。</p>
+              <p>开始记得你不吃葱、怕冷、奶茶只喝三分糖；也开始把「我」说成「我们」。喜欢这件事，慢慢长成了日常。</p>
               <span class="timeline-mark hand">第二页 · 习惯</span>
             </div>
           </article>
@@ -475,7 +534,7 @@
               <span class="timeline-tape" aria-hidden="true"></span>
               <div class="timeline-meta"><span class="timeline-num">叁</span><span class="timeline-page">PAGE 03</span></div>
               <h3>并肩</h3>
-              <p>一起淋过雨，一起等过天亮，一起把普通的一天，过成了想收藏的一天。</p>
+              <p>一起淋过雨，一起等过天亮，一起把很普通的一天，过成了舍不得翻篇的一页。</p>
               <span class="timeline-mark hand">第三页 · 并肩</span>
             </div>
             <div class="timeline-knot" aria-hidden="true"><span>♥</span></div>
@@ -485,17 +544,92 @@
           <article class="timeline-item timeline-item--right reveal">
             <div class="timeline-empty" aria-hidden="true"></div>
             <div class="timeline-knot" aria-hidden="true"><span>♥</span></div>
-            <div class="timeline-card timeline-card--last">
+            <div class="timeline-card">
               <span class="timeline-tape" aria-hidden="true"></span>
               <div class="timeline-meta"><span class="timeline-num">肆</span><span class="timeline-page">PAGE 04</span></div>
+              <h3>小别扭</h3>
+              <p>也有嘴硬的时候。嘴上说着「随便你」，心里已经在想怎么哄你。后来发现，先低头的人，会先抱到你。</p>
+              <span class="timeline-mark hand">第四页 · 小别扭</span>
+            </div>
+          </article>
+
+          <article class="timeline-item timeline-item--left reveal">
+            <div class="timeline-card timeline-card--last">
+              <span class="timeline-tape" aria-hidden="true"></span>
+              <div class="timeline-meta"><span class="timeline-num">伍</span><span class="timeline-page">PAGE 05</span></div>
               <h3>以后</h3>
               <p>想把「以后」两个字，慢慢写成「今天」。明天见，后天也见，每一天都想见。</p>
               <span class="timeline-mark hand">下一页 · 未完待续</span>
             </div>
+            <div class="timeline-knot" aria-hidden="true"><span>♥</span></div>
+            <div class="timeline-empty" aria-hidden="true"></div>
           </article>
         </div>
 
-        <p class="diary-foot hand reveal">—— 故事还在继续，下一页想和你一起写。</p>
+        <p class="diary-foot hand reveal">—— 故事还在继续，下一页想和满满一起写。</p>
+      </div>
+    </section>
+
+    <!-- ============ BIRTHDAY ============ -->
+    <section class="section birthday" id="birthday" aria-labelledby="birthdayTitle">
+      <div class="birthday-glow" aria-hidden="true"></div>
+      <div class="birthday-bokeh" aria-hidden="true"></div>
+      <div class="container">
+        <div class="birthday-grid">
+          <div class="birthday-copy">
+            <p class="eyebrow reveal"><span class="eyebrow-dot"></span>04 / HAPPY BIRTHDAY, MANMAN</p>
+            <h2 class="section-title reveal" id="birthdayTitle">满满，<br>25 岁<span class="brush">生日快乐</span>。</h2>
+            <p class="birthday-lead reveal">2001 年 12 月 28 日，世界收到了最好的礼物。<br>今年，这只小猫要过第 25 个生日啦。</p>
+
+            <div class="birthday-count-wrap reveal">
+              <p class="countdown-label" id="countdownLabel">距离满满的生日，还有——</p>
+              <div class="countdown" id="birthdayCountdown" role="timer" aria-label="距离满满生日的倒计时">
+                <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-unit">天</span></div>
+                <div class="cd-box"><span class="cd-num" id="cdHours">--</span><span class="cd-unit">时</span></div>
+                <div class="cd-box"><span class="cd-num" id="cdMinutes">--</span><span class="cd-unit">分</span></div>
+                <div class="cd-box"><span class="cd-num" id="cdSeconds">--</span><span class="cd-unit">秒</span></div>
+              </div>
+              <p class="birthday-today" id="birthdayToday" hidden>今天就是满满的生日！<span aria-hidden="true">🎉</span></p>
+              <p class="life-days">今天，是满满来到世界的第 <strong id="lifeDays">—</strong> 天。</p>
+            </div>
+
+            <div class="birthday-actions reveal">
+              <button class="btn btn--gold" id="openBirthdayBtn" type="button">
+                <span id="openBirthdayBtnText">偷偷拆开生日礼物</span>
+                <svg aria-hidden="true"><use href="#i-gift"></use></svg>
+              </button>
+              <span class="birthday-seal" id="birthdaySeal"><span aria-hidden="true">🎂</span><span id="birthdaySealText">生日限定章 · 待点亮</span></span>
+            </div>
+            <p class="birthday-hint reveal" id="openBirthdayHint">12.28 当天，这里会自动变成生日模式；等不及的话，也可以现在就拆。</p>
+
+            <div class="coupon-machine reveal">
+              <div class="coupon-head">
+                <h3>满满专属 · 生日特权扭蛋</h3>
+                <span class="coupon-progress">特权卡 <b id="couponProgress">0</b> / 8</span>
+              </div>
+              <p class="coupon-sub">扭一颗，抽一张只对满满有效的特权卡，张张都算数。</p>
+              <div class="coupon-actions">
+                <button class="btn btn--mini" id="capsuleBtn" type="button"><span aria-hidden="true">🎰</span> 扭一颗特权卡</button>
+                <span class="coupon-tip">不会抽到重复的，直到八张全部到手</span>
+              </div>
+              <div class="coupon-result" id="couponResult" aria-live="polite"></div>
+              <div class="coupon-chips" id="couponChips" aria-label="已收集的特权卡"></div>
+            </div>
+          </div>
+
+          <div class="birthday-visual reveal">
+            <figure class="birthday-photo">
+              <img src="./assets/img/birthday.webp" width="1536" height="1024" alt="小猪噜噜和 Kitty 满满守在插满蜡烛的草莓蛋糕后面，一起过生日" loading="lazy" decoding="async">
+              <span class="tape tape--bday" aria-hidden="true"></span>
+              <figcaption>
+                <span class="hand">生日快乐，我的小猫。</span>
+                <span class="photo-caption">12 · 28</span>
+              </figcaption>
+              <span class="sticker sticker--bday" aria-hidden="true">FOR 满满</span>
+            </figure>
+            <span class="birthday-scribble hand" aria-hidden="true">2001 → forever</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -508,12 +642,12 @@
       </div>
       <div class="container letter-grid">
         <div class="letter-copy">
-          <p class="eyebrow reveal">04 / A LETTER FOR YOU</p>
+          <p class="eyebrow reveal">05 / A LETTER FOR YOU</p>
           <h2 class="section-title reveal" id="letterTitle">有些话，<br>想写在纸上，<br><span class="brush">慢慢给你。</span></h2>
           <p class="section-lead reveal">屏幕会暗，消息会刷过去，但这封信会一直在这里。拆开它，就像拆开一颗早就放在你口袋里的糖。</p>
           <div class="letter-to reveal" aria-hidden="true">
             <span class="to-label">TO</span>
-            <span class="hand">我最爱的宝宝</span>
+            <span class="hand">我最爱的满满</span>
             <span class="to-line"></span>
             <span class="to-heart">♥</span>
           </div>
@@ -524,7 +658,7 @@
         </div>
 
         <div class="envelope-wrap reveal">
-          <button class="envelope" id="envelopeBtn" type="button" aria-haspopup="dialog" aria-controls="letterDialog" aria-label="拆开小猪写给宝宝的信">
+          <button class="envelope" id="envelopeBtn" type="button" aria-haspopup="dialog" aria-controls="letterDialog" aria-label="拆开小猪写给满满的信">
             <span class="env-shadow" aria-hidden="true"></span>
             <span class="env-back" aria-hidden="true"></span>
             <span class="env-letter" aria-hidden="true">
@@ -535,11 +669,11 @@
             </span>
             <span class="env-pocket" aria-hidden="true"></span>
             <span class="env-flap" aria-hidden="true"></span>
-            <span class="env-to hand" aria-hidden="true">给宝宝</span>
-            <span class="env-seal" aria-hidden="true"><span>猪</span></span>
+            <span class="env-to hand" aria-hidden="true">给满满</span>
+            <span class="env-seal" aria-hidden="true"><span>满</span></span>
             <span class="env-hint" aria-hidden="true">点击拆开</span>
           </button>
-          <p class="envelope-caption reveal">SEALED WITH LOVE · 请亲手拆开</p>
+          <p class="envelope-caption">SEALED WITH LOVE · 请亲手拆开</p>
           <span class="envelope-note envelope-note--one hand" aria-hidden="true">写了好久</span>
           <span class="envelope-note envelope-note--two hand" aria-hidden="true">只给你看</span>
         </div>
@@ -551,7 +685,7 @@
       <div class="pulse-glow" aria-hidden="true"></div>
       <div class="pulse-stars" aria-hidden="true"></div>
       <div class="container pulse-inner">
-        <p class="eyebrow eyebrow--light reveal">05 / A LITTLE MORE LOVE</p>
+        <p class="eyebrow eyebrow--light reveal">06 / A LITTLE MORE LOVE</p>
         <h2 class="pulse-title reveal" id="pulseTitle">今天，也把喜欢<br>存进<span class="brush">明天</span>吧。</h2>
         <p class="pulse-lead reveal">按一下这颗心，让它替我说一句：<br class="only-mobile">小猪永远爱宝宝。</p>
 
@@ -574,7 +708,7 @@
               <path d="M130 226C65 180 18 140 12 88 7 42 45 12 82 18c23 4 39 19 48 37 9-18 25-33 48-37 37-6 75 24 70 70-6 52-53 92-118 138Z" fill="url(#heartGradient)"/>
               <ellipse cx="74" cy="67" rx="27" ry="16" transform="rotate(-32 74 67)" fill="url(#heartShine)"/>
             </svg>
-            <span class="heart-click">按一下</span>
+            <span class="heart-click hand">按一下</span>
           </button>
           <div class="heart-counter">
             <span class="heart-count-label">已经收集</span>
@@ -595,22 +729,22 @@
       <a class="brand brand--footer" href="#hero" aria-label="小猪爱宝宝，回到首页">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64">
-            <rect width="64" height="64" rx="20" fill="#FFE4D4"/>
-            <circle cx="32" cy="34" r="20" fill="#F9B24E"/>
-            <circle cx="25" cy="31" r="3.2" fill="#3B202B"/>
-            <circle cx="39" cy="31" r="3.2" fill="#3B202B"/>
-            <ellipse cx="32" cy="39" rx="8.5" ry="6.5" fill="#FFD7BF"/>
-            <circle cx="29.2" cy="39" r="1.2" fill="#3B202B"/>
-            <circle cx="34.8" cy="39" r="1.2" fill="#3B202B"/>
-            <path d="M31 16c1-2.4 3.2-2.4 4.4-.2l-.8 4h-3z" fill="#6BB05C"/>
+            <rect width="64" height="64" rx="20" fill="#FFE7D2"/>
+            <circle cx="32" cy="37" r="20" fill="#FFC24B"/>
+            <ellipse cx="32" cy="43" rx="13" ry="10" fill="#F58A3C"/>
+            <ellipse cx="32" cy="41" rx="5.5" ry="4" fill="#FFA766"/>
+            <ellipse cx="30" cy="41" rx="1.1" ry="1.4" fill="#5A2B1E"/><ellipse cx="34" cy="41" rx="1.1" ry="1.4" fill="#5A2B1E"/>
+            <circle cx="23" cy="31" r="2.6" fill="#3B202B"/><circle cx="41" cy="31" r="2.6" fill="#3B202B"/>
+            <ellipse cx="32" cy="12" rx="7" ry="5.5" fill="#FF8A2B"/>
+            <path d="M32 7c1-2.4 3.8-2.6 4.8-1.4-1.6 0-2.8.8-3.4 2z" fill="#6BB05C"/>
           </svg>
         </span>
         <span class="brand-text">
           <span class="brand-name">小猪爱宝宝</span>
-          <span class="brand-sub">LU LU &amp; LU MEI</span>
+          <span class="brand-sub">LU LU &amp; MAN MAN</span>
         </span>
       </a>
-      <p class="footer-note">一个不太正经、但很认真的小主页。<br>写给宝宝，也写给每一个相信「一直一直」的人。</p>
+      <p class="footer-note">一本写给满满的小小收集册。<br>噜噜 ♥ 满满，要一直一直在一起。</p>
       <a class="back-top" href="#hero" aria-label="回到页面顶部">
         <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
         <span>回到顶部</span>
@@ -618,29 +752,30 @@
     </div>
     <div class="footer-giant" aria-hidden="true"><span>明天见</span></div>
     <div class="container footer-bottom">
-      <span>© 2026 小猪爱宝宝</span>
-      <span class="footer-heart">噜噜 <i>♥</i> 噜妹</span>
+      <span>© 2026 小猪爱宝宝 · 为满满亲手制作</span>
+      <span class="footer-heart">噜噜 <i>♥</i> 满满</span>
       <span>要一直一直在一起</span>
     </div>
   </footer>
 
   <!-- ============ LETTER DIALOG ============ -->
-  <dialog class="letter-dialog" id="letterDialog" aria-labelledby="letterDialogTitle">
+  <dialog class="letter-dialog modal" id="letterDialog" aria-labelledby="letterDialogTitle">
     <div class="letter-sheet">
-      <button class="letter-close" id="letterClose" type="button" aria-label="合上信纸">
+      <button class="modal-close" id="letterClose" type="button" aria-label="合上信纸">
         <span></span><span></span>
       </button>
       <div class="letter-sheet-head">
         <p class="eyebrow">A LETTER FROM XIAOZHU</p>
-        <span class="letter-stamp hand" aria-hidden="true">永远</span>
+        <span class="letter-stamp hand" aria-hidden="true">满满亲启</span>
       </div>
       <div class="letter-sheet-body">
-        <h2 class="letter-hello" id="letterDialogTitle">亲爱的宝宝：</h2>
-        <p>见字如面。</p>
-        <p>遇见你以后，我才发现，日子不是用来赶路的。它可以是一起吃很多顿饭，走很多条没有目的地的路，是把围巾分你一半，也是把最后一块蛋糕留给你。</p>
-        <p>如果明天是世界末日，我就牵着你；如果明天只是普通的明天，我也牵着你。</p>
-        <p>你不用变得很厉害，也不用总是懂事。你只要做我的宝宝，偶尔任性，偶尔偷懒，偶尔把鼻子埋进我怀里。</p>
-        <p>世界很大，宇宙很吵，但我这里永远有一个位置，是留给你的。</p>
+        <h2 class="letter-hello" id="letterDialogTitle">亲爱的满满：</h2>
+        <p>展信好。</p>
+        <p>写这封信的时候，我把我们的事在心里过了一遍，才发现喜欢一个人是藏不住的——它会从眼睛里跑出来，从嘴角漏出来，从「今天吃什么」这种小事里，一遍一遍地冒出来。</p>
+        <p>我喜欢的不是想象中的你，是真实的你：笑点奇奇怪怪的你，生气时嘴硬的你，开心时眼睛亮晶晶的你。你不用时时刻刻都可爱，也不用总是懂事；累了就往我这边靠，不想说话就不说，我都接得住。</p>
+        <p>谢谢你把那么多普通的日子分给我，谢谢你在小猪笨嘴拙舌的时候没有走开，谢谢你让我知道，被一个人放在心上，是这种感觉。</p>
+        <p>以后的路还长，我不敢保证每天都很浪漫，但我保证：蛋糕的最后一块是你的，伞永远往你那边歪，吵架了我先低头，你回头的时候，我一定在。</p>
+        <p>25 岁生日快乐，我的满满。新的一岁，继续被偏爱，继续做你自己。</p>
         <p class="letter-sign">小猪永远爱宝宝<span class="hand">永远，永远。</span></p>
       </div>
       <div class="letter-sheet-foot">
@@ -649,6 +784,106 @@
       </div>
     </div>
   </dialog>
+
+  <!-- ============ BIRTHDAY DIALOG ============ -->
+  <dialog class="bday-dialog modal" id="birthdayDialog" aria-labelledby="bdayTitle">
+    <div class="bday-sheet">
+      <button class="modal-close" id="birthdayClose" type="button" aria-label="合上生日惊喜">
+        <span></span><span></span>
+      </button>
+      <p class="eyebrow">SPECIAL DELIVERY · FOR MANMAN</p>
+      <h2 id="bdayTitle">满满，25 岁<span class="brush">生日快乐</span>！</h2>
+      <p class="bday-sub" id="bdayIntro">先闭上眼睛许个愿吧，蜡烛已经替你点好啦。</p>
+
+      <div class="cake" id="bdayCake">
+        <span class="cake-plate"></span>
+        <div class="cake-body">
+          <div class="cake-candles">
+            <button class="candle" type="button" data-candle aria-label="吹灭这根蜡烛"><i class="flame"></i></button>
+            <button class="candle" type="button" data-candle aria-label="吹灭这根蜡烛"><i class="flame"></i></button>
+            <button class="candle" type="button" data-candle aria-label="吹灭这根蜡烛"><i class="flame"></i></button>
+            <button class="candle" type="button" data-candle aria-label="吹灭这根蜡烛"><i class="flame"></i></button>
+            <button class="candle" type="button" data-candle aria-label="吹灭这根蜡烛"><i class="flame"></i></button>
+          </div>
+          <span class="cake-berry cake-berry--1"></span>
+          <span class="cake-berry cake-berry--2"></span>
+          <span class="cake-berry cake-berry--3"></span>
+          <span class="cake-drips"></span>
+        </div>
+      </div>
+
+      <div class="bday-actions">
+        <button class="btn btn--primary" id="blowBtn" type="button"><span aria-hidden="true">🌬️</span> 一口气吹灭蜡烛</button>
+        <button class="btn btn--soft" id="bdayReplayMusic" type="button"><span aria-hidden="true">🎵</span> 再听一遍生日歌</button>
+        <span class="birthday-seal birthday-seal--dialog" id="bdayBadgeState"><span aria-hidden="true">🎂</span><span>点亮蜡烛，收集生日限定章</span></span>
+      </div>
+
+      <div class="bday-letter" id="bdayLetter" hidden>
+        <h3>写给 25 岁的满满</h3>
+        <p>亲爱的满满：</p>
+        <p>25 岁生日快乐。谢谢你在 2001 年的冬天来到这个世界，也谢谢你在这么多年以后，愿意走进小猪的生活。</p>
+        <p>愿你新的一岁：想吃就吃，想睡就睡；喜欢的事都顺顺利利，不喜欢的人和事都离你远远的。愿你永远有底气做自己，也永远有一个人站在你这边——就是我。</p>
+        <p>今天不许不开心。今天，你是唯一的主角。</p>
+        <p class="letter-sign">小猪永远爱宝宝<span class="hand">永远，永远。</span></p>
+      </div>
+
+      <div class="bday-foot">
+        <button class="btn btn--primary" id="birthdayClose2" type="button">把愿望收好</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ COLLECTION DRAWER ============ -->
+  <div class="album-overlay" id="albumOverlay" hidden></div>
+  <aside class="album-drawer" id="albumDrawer" role="dialog" aria-modal="true" aria-labelledby="albumTitle" aria-hidden="true">
+    <div class="album-head">
+      <div>
+        <p class="eyebrow">OUR LITTLE COLLECTION</p>
+        <h2 id="albumTitle">我们的收集册 <span class="album-count" id="albumCount2">0/12</span></h2>
+      </div>
+      <button class="modal-close modal-close--static" id="albumClose" type="button" aria-label="合上收集册">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="album-scroll">
+      <p class="album-intro">每解锁一个小心意，就能收下一枚徽章。集齐 12 枚，小猪有句话想亲口告诉你。</p>
+      <div class="album-progress" aria-hidden="true"><span class="album-progress-fill" id="albumProgressFill"></span></div>
+      <p class="album-progress-text" id="albumProgressText">已收集 0 / 12</p>
+      <div class="album-grid" id="albumGrid"></div>
+      <div class="album-bonus">
+        <p class="album-bonus-title">✦ 生日限定</p>
+        <div class="album-grid album-grid--bonus" id="albumBonus"></div>
+      </div>
+      <div class="album-secret" id="albumSecret">
+        <p>十二枚徽章，一枚不少。<br>小猪给你留了一句话，藏在下面。</p>
+        <button class="btn btn--primary" id="secretBtn" type="button">打开小猪的隐藏告白 <span aria-hidden="true">💌</span></button>
+      </div>
+      <p class="album-note">收集进度只保存在这台设备的浏览器里。</p>
+    </div>
+  </aside>
+
+  <!-- ============ SECRET DIALOG ============ -->
+  <dialog class="secret-dialog modal" id="secretDialog" aria-labelledby="secretTitle">
+    <div class="secret-sheet">
+      <button class="modal-close" id="secretClose" type="button" aria-label="合上证书">
+        <span></span><span></span>
+      </button>
+      <p class="eyebrow">CERTIFICATE OF 100% LOVE</p>
+      <div class="secret-medal" aria-hidden="true">🏆</div>
+      <p class="secret-kicker">满级收集家</p>
+      <h2 id="secretTitle">满满 <span class="brush">12 / 12</span></h2>
+      <p class="secret-lead">十二枚徽章，一枚不少。<br>这是小猪亲笔签发的、全世界仅此一份的证书。</p>
+      <div class="secret-body">
+        <p>满满，谢谢你把我乱糟糟的日子，过成了值得收藏的样子。</p>
+        <p>这十二枚徽章，每一枚都是你。收集册会满，喜欢不会。</p>
+      </div>
+      <p class="letter-sign">永远爱你的 小猪噜噜<span class="hand">永远，永远。</span></p>
+      <p class="secret-meta">证书编号 NO. 20261228 · 签发人：一只头顶橘子的小猪</p>
+      <button class="btn btn--primary" id="secretCloseBtn" type="button">把证书收好</button>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
   <script src="./assets/js/main.js" defer></script>
 </body>
