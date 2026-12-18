@@ -1,0 +1,6 @@
+# Local working files — not part of the website
+_raw/
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

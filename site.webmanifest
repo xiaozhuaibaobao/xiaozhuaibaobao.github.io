@@ -1,0 +1,19 @@
+{
+  "name": "小猪爱宝宝 · 噜噜和噜妹的小宇宙",
+  "short_name": "小猪爱宝宝",
+  "description": "一条围巾，七个「如果」，和数不清的明天。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8ee",
+  "theme_color": "#fff8ee",
+  "icons": [
+    {
+      "src": "./assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
