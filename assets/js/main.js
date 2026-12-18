@@ -193,9 +193,9 @@
      Collection badges
      ------------------------------------------------------------------------ */
   const WORLDS = [
-    { card: '世界末日', title: '如果明天就是世界末日？', answer: '那就先把最后一块草莓蛋糕分着吃完，再一起逃。', note: '天塌下来，也要先让你吃饱。', caption: '最后一勺，留给满满。' },
+    { card: '世界末日', title: '如果明天就是世界末日？', answer: '那就先把最后一块草莓蛋糕一起吃完，再一起逃。', note: '天塌下来，也要先让你吃饱。', caption: '最后一勺，留给满满。' },
     { card: '超级大雨', title: '如果突然下起超级大的雨？', answer: '伞往你那边歪，我淋湿半个肩膀也没关系。', note: '雨再大，伞可以小，我们不可以散。', caption: '我淋点雨，没关系。' },
-    { card: '冷到不行', title: '如果冬天冷到不行？', answer: '围巾分你一半，再把手塞进我的口袋里。', note: '一条围巾，两个人，刚刚好够暖。', caption: '围巾分你一半。' },
+    { card: '冷到不行', title: '如果冬天冷到不行？', answer: '围巾匀你一半，再把手塞进我的口袋里。', note: '一条围巾，两个人，刚刚好够暖。', caption: '围巾匀你一半。' },
     { card: '隔着很远', title: '如果我们隔着很远很远？', answer: '那就把想你折成纸飞机，红线这头牵到你那头。', note: '距离只能挡住拥抱，挡不住我奔向你。', caption: '红线这头是你，那头是我。' },
     { card: '去了太空', title: '如果我们不小心去了太空？', answer: '那就在月亮上挤一挤，地球很大，我只挨着你。', note: '宇宙很大，我旁边的位置只留给你。', caption: '月亮不大，挤一挤刚好。' },
     { card: '一起变老', title: '如果有一天，我们慢慢变老了？', answer: '围巾补了几个补丁，你笑起来，还是当年那只小猫。', note: '你变成老宝宝，我就变成老小猪，还是我牵你。', caption: '补了补丁，还是这一条。' },
@@ -203,8 +203,8 @@
   ];
 
   const BADGES = [
-    { id: 'lulu', name: '小猪噜噜', tag: '身份卡', thumb: './assets/img/thumbs/lulu.webp', hint: '把「小猪噜噜」的卡片翻个面', toast: '小猪噜噜 · 身份卡' },
-    { id: 'lumei', name: 'Kitty 满满', tag: '身份卡', thumb: './assets/img/thumbs/lumei.webp', hint: '把「Kitty 宝宝」的卡片翻个面', toast: 'Kitty 满满 · 身份卡' },
+    { id: 'piggy', name: '小猪', tag: '角色卡', thumb: './assets/img/thumbs/piggy.webp', hint: '把「小猪」的卡片翻个面', toast: '小猪 · 角色卡' },
+    { id: 'lumei', name: 'Kitty 满满', tag: '角色卡', thumb: './assets/img/thumbs/lumei.webp', hint: '把「Kitty 宝宝」的卡片翻个面', toast: 'Kitty 满满 · 角色卡' },
     ...WORLDS.map((world, index) => ({
       id: `world-${index}`,
       name: `如果卡 · ${world.card}`,
@@ -215,7 +215,7 @@
     })),
     { id: 'letter', name: '情书火漆印', tag: '情书', icon: '💌', hint: '拆开小猪写的那封情书', toast: '情书火漆印' },
     { id: 'heart', name: '心动满格', tag: '心动', icon: '❤️', hint: '按一下那颗大红心', toast: '心动满格' },
-    { id: 'orange', name: '隐藏款 · 橘子熟啦', lockedName: '??? 隐藏款', tag: '隐藏', icon: '🍊', hint: '噜噜头顶的橘子，好像有点特别…（点它试试）', hidden: true, toast: '隐藏款 · 橘子熟啦' }
+    { id: 'orange', name: '隐藏款 · 橘子熟啦', lockedName: '??? 隐藏款', tag: '隐藏', icon: '🍊', hint: '小猪头顶的橘子，好像有点特别…（点它试试）', hidden: true, toast: '隐藏款 · 橘子熟啦' }
   ];
   const BONUS_BADGE = { id: 'birthday', name: '12.28 生日限定', tag: '生日限定', icon: '🎂', hint: '在生日惊喜里吹灭蜡烛', toast: '12.28 生日限定章' };
   const badgeById = new Map(BADGES.map((badge) => [badge.id, badge]));
@@ -223,6 +223,11 @@
 
   let badgeState = store.get('badges', {});
   if (!badgeState || typeof badgeState !== 'object' || Array.isArray(badgeState)) badgeState = {};
+  if (badgeState.lulu && !badgeState.piggy) {
+    badgeState.piggy = badgeState.lulu;
+    delete badgeState.lulu;
+    store.set('badges', badgeState);
+  }
 
   const normalCount = () => BADGES.reduce((total, badge) => total + (badgeState[badge.id] ? 1 : 0), 0);
   let hasCelebratedComplete = false;
@@ -479,23 +484,23 @@
      About: flip cards, character lines, orange easter egg
      ------------------------------------------------------------------------ */
   const CARD_LINES = {
-    lulu: [
-      '宝宝，今天也很可爱。',
+    piggy: [
+      '哼哼～今天也最喜欢满满啦。',
       '我头顶的橘子，最甜的那口留给满满。',
-      '噜噜～今天也最喜欢满满啦。',
+      '我是小猪，是满满一个人的小猪。',
       '别皱眉啦，天塌下来我先顶着。',
       '要不要吃草莓蛋糕？我去买。'
     ],
     lumei: [
       '哼，今天也最喜欢你啦。',
       '不许惹我生气哦……哄一下就好。',
-      '小猪小猪，快夸我可爱！',
-      '我知道你一直很爱我。',
+      '小猪小猪，快夸你的老婆可爱！',
+      '妈妈也是要抱抱的。',
       '抱抱我，就现在。'
     ]
   };
   const bubbleTimers = new WeakMap();
-  const lineIndex = { lulu: 0, lumei: 0 };
+  const lineIndex = { piggy: 0, lumei: 0 };
 
   function sayBubble(bubble, text, duration = 2800) {
     if (!bubble) return;
@@ -574,8 +579,8 @@
       } else {
         const quips = [
           '橘子熟了，第一口给满满。',
-          '再点下去，噜噜要秃啦！',
-          '这颗橘子是噜噜的宝贝，分你一半。'
+          '再点下去，小猪要秃啦！',
+          '这颗橘子是小猪的宝贝，匀你一半。'
         ];
         sayBubble(bubble, quips[Math.floor(Math.random() * quips.length)]);
       }
@@ -1340,7 +1345,7 @@
   const COUPONS = [
     { icon: '🧸', name: '抱抱兑换券', desc: '凭此券，可随时兑换小猪的一个超长待机抱抱，不限时，不敷衍。' },
     { icon: '🍰', name: '最后一块券', desc: '蛋糕、西瓜、炸鸡的最后一块，永久归满满所有，小猪不许抢。' },
-    { icon: '👂', name: '认真听话券', desc: '本券一经出示，小猪立刻放下手机，认真听满满说话十分钟。' },
+    { icon: '👂', name: '认真听话券', desc: '本券一经出示，小猪立刻放下手机，认认真真听满满说话，至少听完一整首歌的时间。' },
     { icon: '🙇', name: '先低头券', desc: '吵架时出示本券，小猪无条件先认错、先哄、先抱，不许嘴硬。' },
     { icon: '🍜', name: '美食代点券', desc: '不知道吃什么的时候，由小猪负责想，想到满满满意为止。' },
     { icon: '🎬', name: '电影选片券', desc: '看什么由满满定。就算是烂片，小猪也要认真看完并负责吐槽。' },

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   小猪爱宝宝 · 噜噜和满满的收集册
+   小猪爱宝宝 · 小猪和满满的收集册
    A hand-crafted, dependency-free little universe for Manman.
    ========================================================================== */
 
@@ -1087,7 +1087,7 @@ html.no-intro .intro,
 }
 .person--kitty .person-quote { color: var(--pink-deep); border-color: rgba(232, 95, 130, 0.3); }
 
-.identity-map { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 10px; }
+.identity-map { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 20px 0 10px; }
 .id-pill {
   display: inline-flex;
   align-items: center;
@@ -1103,7 +1103,7 @@ html.no-intro .intro,
 .id-pill b { color: #b0611c; font-weight: 700; }
 .id-pill--pink { border-color: rgba(232, 95, 130, 0.34); }
 .id-pill--pink b { color: var(--pink-deep); }
-.id-arrow { color: var(--ink-mute); font-family: var(--font-hand); font-size: 1rem; }
+.id-arrow { color: var(--ink-mute); font-family: var(--font-hand); font-size: 0.95rem; line-height: 1; transform: rotate(90deg); margin-left: 24px; }
 .identity-note {
   font-size: 0.86rem;
   color: var(--ink-soft);
@@ -1111,6 +1111,12 @@ html.no-intro .intro,
   border-left: 3px solid #ffcf8a;
   line-height: 1.85;
   margin-bottom: 6px;
+}
+.identity-note--soft {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--ink-mute);
+  border-left-color: #ffb9cb;
 }
 
 .stats {
@@ -1541,7 +1547,7 @@ html.no-intro .intro,
   color: #ffe1b0;
   font-variant-numeric: tabular-nums;
 }
-.cd-unit { display: block; margin-top: 6px; font-size: 0.7rem; letter-spacing: 0.24em; color: rgba(255, 243, 233, 0.58); text-indent: 0.24em; }
+.cd-unit { display: block; margin-top: 6px; font-family: var(--font-latin); font-style: italic; font-weight: 600; font-size: 0.68rem; letter-spacing: 0.14em; color: rgba(255, 243, 233, 0.62); text-indent: 0.14em; }
 .birthday-today {
   display: inline-flex;
   align-items: center;
